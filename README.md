@@ -1,10 +1,10 @@
-# Caju TEC — Central de Acessos
+# Caju Azedo — Sistemas da caju
 
 Repositório oficial dos ambientes de **produção**, **homologação** e **desenvolvimento**
 dos sistemas de gestão escolar da Caju TEC (e-public, e-institucional e internos).
 
-Migrado do HTML/JS puro para **Vue 3** (Composition API + `<script setup>`), com Vite,
-Vue Router, Pinia e Axios, preparado para conectar a um backend (provavelmente Laravel).
+**Vue 3** (Composition API + `<script setup>`), com Vite,
+Vue Router, Pinia e Axios, preparado para conectar a um backend.
 
 ## Stack
 
