@@ -1,9 +1,3 @@
-<script setup>
-import { computed } from 'vue';
-
-const ano = computed(() => new Date().getFullYear());
-</script>
-
 <template>
   <footer>
     <div class="rodape">

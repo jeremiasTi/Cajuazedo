@@ -31,5 +31,7 @@ export const TEXTO = {
     { min: 25, txt: '25 cajus! Colecionador de cajus nível ouro!' },
     { min: 50, txt: '50 cajus! MODO DEUS DO CAJU ativado!' },
     { min: 100, txt: '100 cajus! O Oráculo do Caju está impressionado!' },
+    { min: 300, txt: '300 cajus! Você alcançou o nível Mestre Caju!' },
+    { min: 500, txt: '500 cajus! Lenda suprema da colheita!' },
   ],
 };

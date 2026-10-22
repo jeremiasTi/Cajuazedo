@@ -31,12 +31,21 @@ export const CATEGORIAS = {
     icon: 'C',
     pill: 'Interno · Caju TEC',
   },
+  saas: {
+    label: 'SaaS',
+    title: 'SaaS · Plataformas Caju',
+    subtitle: 'Ambientes da plataforma SaaS',
+    color: '#6b58b5',
+    icon: 'S',
+    pill: 'SaaS',
+  },
 };
 
 export const AMBIENTES = {
   prod: { label: 'Prod', color: '#1f9d55', background: '#e8f7ee', border: '#cdeedc' },
   hmg: { label: 'Hmg', color: '#e8912b', background: '#fff3e0', border: '#ffe0b3' },
   dev: { label: 'Dev', color: '#546e7a', background: '#eceff1', border: '#d7dee1' },
+  ponto: { label: 'Ponto', color: '#6b58b5', background: '#f0edfa', border: '#d9d1f0' },
 };
 
 /* ---- Sistemas e-public (municípios) -------------------------------------- */
@@ -272,16 +281,41 @@ const SISTEMAS_EINST = [
 const SISTEMAS_INTERNO = [
   {
     code: 'CJU',
-    name: 'Cajueiro',
+    name: 'Cajueiro e Pontofiq',
     category: 'interno',
-    description: 'Nosso sistema interno de gerenciamento de protocolos da Caju TEC.',
+    description: 'Sistemas internos da Caju TEC.',
     links: {
       prod: 'https://cajueiro.cajutec.com.br',
+      ponto: 'https://cajutec.cajueiral.servidorcaju.com.br/',
     },
   },
 ];
 
-export const SISTEMAS = [...SISTEMAS_EPUB, ...SISTEMAS_EINST, ...SISTEMAS_INTERNO];
+// Ambientes adicionais para instituições que já possuem cartão próprio.
+const LINKS_ADICIONAIS = {
+  VSO: { dev: 'https://developold.colegiovisaoparnaiba.com.br/' },
+  GAL: { hmg: 'https://homologacao.escolagalileukids.com.br/' },
+};
+
+for (const sistema of SISTEMAS_EINST) {
+  if (LINKS_ADICIONAIS[sistema.code]) {
+    const links = { ...sistema.links, ...LINKS_ADICIONAIS[sistema.code] };
+    sistema.links = Object.fromEntries(
+      ['prod', 'hmg', 'dev'].filter((ambiente) => links[ambiente]).map((ambiente) => [ambiente, links[ambiente]]),
+    );
+  }
+}
+
+const SISTEMAS_SAAS = [
+  { code: 'DEV', name: 'SaaS · Desenvolvimento', links: { dev: 'https://dev.servidorcaju.com.br/' } },
+  { code: 'HMG', name: 'SaaS · Homologação', links: { hmg: 'https://hmg.servidorcaju.com.br/' } },
+  { code: 'PRD', name: 'SaaS · Produção', links: { prod: 'https://servidorcaju.com.br/login' } },
+  { code: 'ADV', name: 'Apoio · Desenvolvimento', links: { dev: 'https://apoio.dev.servidorcaju.com.br/login' } },
+  { code: 'AHM', name: 'Apoio · Homologação', links: { hmg: 'https://apoio.hmg.servidorcaju.com.br/login' } },
+  { code: 'APR', name: 'Apoio · Produção', links: { prod: 'https://apoio.servidorcaju.com.br/login' } },
+].map((system) => ({ ...system, category: 'saas' }));
+
+export const SISTEMAS = [...SISTEMAS_EPUB, ...SISTEMAS_EINST, ...SISTEMAS_INTERNO, ...SISTEMAS_SAAS];
 
 /* Ordem das seções exibidas na página */
-export const ORDEM_CATEGORIAS = ['epub', 'einst', 'interno'];
+export const ORDEM_CATEGORIAS = ['epub', 'einst', 'interno', 'saas'];

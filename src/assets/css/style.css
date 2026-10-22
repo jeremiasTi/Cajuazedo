@@ -107,7 +107,7 @@ svg { display: block; }
   margin-top: 3px;
   transform: rotate(-1deg);
 }
-.logo { width: 46px; height: 46px; flex: none; transition: transform 0.3s; }
+.logo { width: 46px; height: 46px; flex: none; object-fit: contain; transition: transform 0.3s; }
 .marca:hover .logo { transform: rotate(-8deg) scale(1.08); }
 .nav-espaco { flex: 1; }
 
@@ -468,6 +468,12 @@ svg { display: block; }
 .card:nth-child(3n) .card-fita { background: rgba(226, 84, 62, 0.3); transform: translateX(-50%) rotate(-1.4deg); }
 
 .card-topo { display: flex; align-items: flex-start; gap: 12px; }
+.system-status { margin-left: auto; padding: 5px; flex: none; }
+.system-status .dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: #a0a0a0; }
+.system-status.is-online .dot { background: #1f9d55; animation: pulsar-status 1.4s ease-in-out infinite; }
+.system-status.is-offline .dot { background: #d64545; }
+.system-status.is-checking .dot { background: #e8912b; animation: pulsar-status 1.4s ease-in-out infinite; }
+@keyframes pulsar-status { 50% { opacity: 0.35; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 20%, transparent); } }
 .sigla {
   width: 48px; height: 48px;
   flex: none;
@@ -540,7 +546,7 @@ svg { display: block; }
 /* [10] Seção interno (Cajueiro) ------------------------------------------- */
 .secao-interna .grid { grid-template-columns: 1fr; }
 .secao-interna .card {
-  border: 2.5px dashed var(--vermelho);
+  border: 2.5px dashed #f09000;
   background:
     linear-gradient(180deg, #fff 0%, #fff8f3 100%);
   flex-direction: row;
