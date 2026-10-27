@@ -39,6 +39,14 @@ export const CATEGORIAS = {
     icon: 'S',
     pill: 'SaaS',
   },
+  nodda: {
+    label: 'Nodda',
+    title: 'Nodda',
+    subtitle: 'Sistema de gestão Nodda',
+    color: '#0f766e',
+    icon: 'N',
+    pill: 'Nodda',
+  },
 };
 
 export const AMBIENTES = {
@@ -315,7 +323,25 @@ const SISTEMAS_SAAS = [
   { code: 'APR', name: 'Apoio · Produção', links: { prod: 'https://apoio.servidorcaju.com.br/login' } },
 ].map((system) => ({ ...system, category: 'saas' }));
 
-export const SISTEMAS = [...SISTEMAS_EPUB, ...SISTEMAS_EINST, ...SISTEMAS_INTERNO, ...SISTEMAS_SAAS];
+const SISTEMAS_NODDA = [
+  {
+    code: 'NOD',
+    name: 'Nodda',
+    category: 'nodda',
+    description: 'Sistema de gestão Nodda.',
+    links: {
+      prod: 'https://nodda.cajusistemas.com.br',
+    },
+  },
+];
+
+export const SISTEMAS = [
+  ...SISTEMAS_EPUB,
+  ...SISTEMAS_EINST,
+  ...SISTEMAS_INTERNO,
+  ...SISTEMAS_SAAS,
+  ...SISTEMAS_NODDA,
+];
 
 /* Ordem das seções exibidas na página */
-export const ORDEM_CATEGORIAS = ['epub', 'einst', 'interno', 'saas'];
+export const ORDEM_CATEGORIAS = ['epub', 'einst', 'interno', 'nodda', 'saas'];

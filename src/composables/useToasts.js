@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 
-const DURACAO_VISIVEL = 3100;
+const DURACAO_VISIVEL = 5100;
 
 /* Estado module-level: os toasts são exibidos num único container global. */
 const toasts = ref([]);

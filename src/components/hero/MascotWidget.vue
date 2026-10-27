@@ -26,7 +26,7 @@ async function falar(texto) {
   await nextTick();
   balaoVisivel.value = true;
   clearTimeout(temporizadorOcultar);
-  temporizadorOcultar = setTimeout(() => (balaoVisivel.value = false), 4200);
+  temporizadorOcultar = setTimeout(() => (balaoVisivel.value = false), 6200);
 }
 
 function cicloIdle() {
