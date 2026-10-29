@@ -10,7 +10,7 @@ import MascotWidget from '@/components/hero/MascotWidget.vue';
         <span class="hero-selo">Central oficial · status atualizado em cada sistema</span>
 
         <h1 class="hero-titulo">
-          Todos os sistemas <span class="destaque">Caju TEC</span>
+          Todos os sistemas <span class="destaque">Caju TEC</span>{{ ' ' }}
           <span class="riscado">num só lugar</span>
           <svg
             class="rabisco"
