@@ -59,13 +59,13 @@ export const AMBIENTES = {
 /* ---- Sistemas e-public (municípios) -------------------------------------- */
 const SISTEMAS_EPUB = [
   {
-    code: 'STM',
-    name: 'Santana',
+    code: 'BRA',
+    name: 'Brasileira',
     category: 'epub',
     links: {
-      prod: 'https://santana.servidorcaju.com.br',
-      hmg: 'https://santanahmg.servidorcaju.com.br',
-      dev: 'https://santanadev.servidorcaju.com.br',
+      prod: 'https://brasileira.servidorcaju.com.br',
+      hmg: 'https://brasileirahmg.servidorcaju.com.br',
+      dev: 'https://brasileiradev.servidorcaju.com.br',
     },
   },
   {
@@ -89,16 +89,6 @@ const SISTEMAS_EPUB = [
     },
   },
   {
-    code: 'COC',
-    name: 'Cocal',
-    category: 'epub',
-    links: {
-      prod: 'https://cocal.servidorcaju.com.br',
-      hmg: 'https://cocalhmg.servidorcaju.com.br',
-      dev: 'https://cocaldev.servidorcaju.com.br',
-    },
-  },
-  {
     code: 'CPL',
     name: 'Campo Largo',
     category: 'epub',
@@ -106,6 +96,16 @@ const SISTEMAS_EPUB = [
       prod: 'https://campolargo.servidorcaju.com.br',
       hmg: 'https://campolargohmg.servidorcaju.com.br',
       dev: 'https://campolargodev.servidorcaju.com.br',
+    },
+  },
+  {
+    code: 'COC',
+    name: 'Cocal',
+    category: 'epub',
+    links: {
+      prod: 'https://cocal.servidorcaju.com.br',
+      hmg: 'https://cocalhmg.servidorcaju.com.br',
+      dev: 'https://cocaldev.servidorcaju.com.br',
     },
   },
   {
@@ -169,23 +169,13 @@ const SISTEMAS_EPUB = [
     },
   },
   {
-    code: 'BRA',
-    name: 'Brasileira',
+    code: 'STM',
+    name: 'Santana',
     category: 'epub',
     links: {
-      prod: 'https://brasileira.servidorcaju.com.br',
-      hmg: 'https://brasileirahmg.servidorcaju.com.br',
-      dev: 'https://brasileiradev.servidorcaju.com.br',
-    },
-  },
-  {
-    code: 'VRM',
-    name: 'Vera Mendes',
-    category: 'epub',
-    links: {
-      prod: 'https://veramendes.servidorcaju.com.br',
-      hmg: 'https://veramendeshmg.servidorcaju.com.br',
-      dev: 'https://veramendesdev.servidorcaju.com.br',
+      prod: 'https://santana.servidorcaju.com.br',
+      hmg: 'https://santanahmg.servidorcaju.com.br',
+      dev: 'https://santanadev.servidorcaju.com.br',
     },
   },
   {
@@ -198,10 +188,55 @@ const SISTEMAS_EPUB = [
       dev: 'https://saobernardodev.servidorcaju.com.br',
     },
   },
+  {
+    code: 'VRM',
+    name: 'Vera Mendes',
+    category: 'epub',
+    links: {
+      prod: 'https://veramendes.servidorcaju.com.br',
+      hmg: 'https://veramendeshmg.servidorcaju.com.br',
+      dev: 'https://veramendesdev.servidorcaju.com.br',
+    },
+  },
 ];
 
 /* ---- Sistemas e-institucional (instituições privadas) -------------------- */
 const SISTEMAS_EINST = [
+  {
+    code: 'CPA',
+    name: 'Colégio CPA',
+    category: 'einst',
+    links: {
+      prod: 'https://sistema.colegiocpa.com.br',
+    },
+  },
+  {
+    code: 'CRE',
+    name: 'Crescer Parnaíba',
+    category: 'einst',
+    links: {
+      prod: 'https://sistema.crescerparnaiba.com.br',
+      dev: 'https://develop.crescerparnaiba.com.br',
+    },
+  },
+  {
+    code: 'DIO',
+    name: 'Colégio Diocesano de Parnaíba',
+    category: 'einst',
+    links: {
+      prod: 'https://colegiodiocesanodeparnaiba.com.br',
+      dev: 'https://develop.colegiodiocesanodeparnaiba.com.br',
+    },
+  },
+  {
+    code: 'GAL',
+    name: 'Escola Galileu Kids',
+    category: 'einst',
+    links: {
+      prod: 'https://app.escolagalileukids.com.br',
+      dev: 'https://develop.escolagalileukids.com.br',
+    },
+  },
   {
     code: 'GEO',
     name: 'Colégio Georgina',
@@ -213,12 +248,11 @@ const SISTEMAS_EINST = [
     },
   },
   {
-    code: 'DIO',
-    name: 'Colégio Diocesano de Parnaíba',
+    code: 'DXT',
+    name: 'Instituto Dexter',
     category: 'einst',
     links: {
-      prod: 'https://colegiodiocesanodeparnaiba.com.br',
-      dev: 'https://develop.colegiodiocesanodeparnaiba.com.br',
+      prod: 'https://sistema.institutodexter.com.br',
     },
   },
   {
@@ -232,32 +266,6 @@ const SISTEMAS_EINST = [
     },
   },
   {
-    code: 'CRE',
-    name: 'Crescer Parnaíba',
-    category: 'einst',
-    links: {
-      prod: 'https://sistema.crescerparnaiba.com.br',
-      dev: 'https://develop.crescerparnaiba.com.br',
-    },
-  },
-  {
-    code: 'DXT',
-    name: 'Instituto Dexter',
-    category: 'einst',
-    links: {
-      prod: 'https://sistema.institutodexter.com.br',
-    },
-  },
-  {
-    code: 'GAL',
-    name: 'Escola Galileu Kids',
-    category: 'einst',
-    links: {
-      prod: 'https://app.escolagalileukids.com.br',
-      dev: 'https://develop.escolagalileukids.com.br',
-    },
-  },
-  {
     code: 'MTA',
     name: 'Colégio Meta Parnaíba',
     category: 'einst',
@@ -265,14 +273,6 @@ const SISTEMAS_EINST = [
       prod: 'https://app.colegiometaparnaiba.com.br',
       hmg: 'https://homologacao.colegiometaparnaiba.com.br',
       dev: 'https://develop.colegiometaparnaiba.com.br',
-    },
-  },
-  {
-    code: 'CPA',
-    name: 'Colégio CPA',
-    category: 'einst',
-    links: {
-      prod: 'https://sistema.colegiocpa.com.br',
     },
   },
   {

@@ -1,9 +1,9 @@
 # Lista de protocolos por município
 
-## STM
-- https://santana.servidorcaju.com.br
-- https://santanahmg.servidorcaju.com.br
-- https://santanadev.servidorcaju.com.br
+## BRA
+- https://brasileira.servidorcaju.com.br
+- https://brasileirahmg.servidorcaju.com.br
+- https://brasileiradev.servidorcaju.com.br
 
 ## BTM
 - https://buritidosmontes.servidorcaju.com.br
@@ -15,15 +15,15 @@
 - https://cajueirodapraiahmg.servidorcaju.com.br
 - https://cajueirodapraiadev.servidorcaju.com.br
 
-## COC
-- https://cocal.servidorcaju.com.br
-- https://cocalhmg.servidorcaju.com.br
-- https://cocaldev.servidorcaju.com.br
-
 ## CPL
 - https://campolargo.servidorcaju.com.br
 - https://campolargohmg.servidorcaju.com.br
 - https://campolargodev.servidorcaju.com.br
+
+## COC
+- https://cocal.servidorcaju.com.br
+- https://cocalhmg.servidorcaju.com.br
+- https://cocaldev.servidorcaju.com.br
 
 ## GUA
 - https://guaribas.servidorcaju.com.br
@@ -55,53 +55,53 @@
 - https://quiterianopolishmg.servidorcaju.com.br
 - https://quiterianopolisdev.servidorcaju.com.br
 
-## BRA
-- https://brasileira.servidorcaju.com.br
-- https://brasileirahmg.servidorcaju.com.br
-- https://brasileiradev.servidorcaju.com.br
-
-## VRM
-- https://veramendes.servidorcaju.com.br
-- https://veramendeshmg.servidorcaju.com.br
-- https://veramendesdev.servidorcaju.com.br
+## STM
+- https://santana.servidorcaju.com.br
+- https://santanahmg.servidorcaju.com.br
+- https://santanadev.servidorcaju.com.br
 
 ## SBD
 - https://saobernardo.servidorcaju.com.br
 - https://saobernardohmg.servidorcaju.com.br
 - https://saobernardodev.servidorcaju.com.br
 
+## VRM
+- https://veramendes.servidorcaju.com.br
+- https://veramendeshmg.servidorcaju.com.br
+- https://veramendesdev.servidorcaju.com.br
+
+## CPA
+- https://sistema.colegiocpa.com.br
+
+## CRE
+- https://develop.crescerparnaiba.com.br
+- https://sistema.crescerparnaiba.com.br
+
+## DIO
+- https://develop.colegiodiocesanodeparnaiba.com.br
+- https://colegiodiocesanodeparnaiba.com.br
+
+## GAL
+- https://develop.escolagalileukids.com.br
+- https://app.escolagalileukids.com.br
+
 ## GEORGINA
 - https://georgina.servidorcaju.com
 - https://homologacao.georgina.servidorcaju.com
 - https://develop.georgina.servidorcaju.com
 
-## DIO
-- https://develop.colegiodiocesanodeparnaiba.com.br
-- https://colegiodiocesanodeparnaiba.com.br
+## DXT
+- https://sistema.institutodexter.com.br
 
 ## LGS
 - https://dev.colegiologos.servidorcaju.com
 - https://hmg.colegiologos.servidorcaju.com
 - https://app.colegiologos.servidorcaju.com
 
-## CRE
-- https://develop.crescerparnaiba.com.br
-- https://sistema.crescerparnaiba.com.br
-
-## DXT
-- https://sistema.institutodexter.com.br
-
-## GAL
-- https://develop.escolagalileukids.com.br
-- https://app.escolagalileukids.com.br
-
 ## MTA
 - https://develop.colegiometaparnaiba.com.br
 - https://homologacao.colegiometaparnaiba.com.br
 - https://app.colegiometaparnaiba.com.br
-
-## CPA
-- https://sistema.colegiocpa.com.br
 
 ## VSO
 - https://old.colegiovisaoparnaiba.com.br
