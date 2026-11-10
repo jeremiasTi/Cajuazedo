@@ -72,6 +72,8 @@
 
 ## CPA
 - https://sistema.colegiocpa.com.br
+- https://hmg.colegiocpa.com.br
+- https://dev.colegiocpa.com.br
 
 ## CRE
 - https://develop.crescerparnaiba.com.br
@@ -92,6 +94,8 @@
 
 ## DXT
 - https://sistema.institutodexter.com.br
+- https://hmg.institutodexter.com.br
+- https://dev.institutodexter.com.br
 
 ## LGS
 - https://dev.colegiologos.servidorcaju.com

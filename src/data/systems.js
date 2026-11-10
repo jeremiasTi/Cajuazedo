@@ -208,6 +208,8 @@ const SISTEMAS_EINST = [
     category: 'einst',
     links: {
       prod: 'https://sistema.colegiocpa.com.br',
+      hmg: 'https://hmg.colegiocpa.com.br',
+      dev: 'https://dev.colegiocpa.com.br',
     },
   },
   {
@@ -253,6 +255,8 @@ const SISTEMAS_EINST = [
     category: 'einst',
     links: {
       prod: 'https://sistema.institutodexter.com.br',
+      hmg: 'https://hmg.institutodexter.com.br',
+      dev: 'https://dev.institutodexter.com.br',
     },
   },
   {
