@@ -1,5 +1,10 @@
 # Lista de protocolos por município
 
+## ARA
+- https://araioses.servidorcaju.com.br
+- https://araioseshmg.servidorcaju.com.br
+- https://araioses.servidorcajudev.com.br
+
 ## BRA
 - https://brasileira.servidorcaju.com.br
 - https://brasileirahmg.servidorcaju.com.br

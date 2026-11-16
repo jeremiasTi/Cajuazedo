@@ -59,6 +59,16 @@ export const AMBIENTES = {
 /* ---- Sistemas e-public (municípios) -------------------------------------- */
 const SISTEMAS_EPUB = [
   {
+    code: 'ARA',
+    name: 'Araioses',
+    category: 'epub',
+    links: {
+      prod: 'https://araioses.servidorcaju.com.br',
+      hmg: 'https://araioseshmg.servidorcaju.com.br',
+      dev: 'https://araioses.servidorcajudev.com.br',
+    },
+  },
+  {
     code: 'BRA',
     name: 'Brasileira',
     category: 'epub',
