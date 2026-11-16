@@ -1,13 +1,19 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 
 import { useParticles } from '@/composables/useParticles';
+import { useTemaSazonal } from '@/composables/useTemaSazonal';
 import { TEXTO } from '@/data/texts';
 import { useCajusStore } from '@/stores/cajus';
 import { sorteio } from '@/utils/rng';
 
 const cajus = useCajusStore();
 const { confete } = useParticles();
+const { tema } = useTemaSazonal();
+
+/** Frases do tema sazonal entram junto com as de sempre. */
+const comGorro = computed(() => tema.value?.id === 'natal');
+const frasesIdle = () => [...TEXTO.balaoIdle, ...(tema.value?.frasesMascote ?? [])];
 
 const balaoVisivel = ref(false);
 const balaoTexto = ref(TEXTO.balaoIdle[0]);
@@ -30,7 +36,7 @@ async function falar(texto) {
 }
 
 function cicloIdle() {
-  if (!balaoVisivel.value) falar(fraseAleatoria(TEXTO.balaoIdle));
+  if (!balaoVisivel.value) falar(fraseAleatoria(frasesIdle()));
   temporizadorIdle = setTimeout(cicloIdle, sorteio(8000, 14000));
 }
 
@@ -77,69 +83,199 @@ onUnmounted(() => {
       @mouseenter="aoPassarMouse"
     >
       <svg viewBox="0 0 200 200" aria-hidden="true">
-        <g id="mascoteCorpo">
+        <defs>
+          <linearGradient id="mascote-grad-corpo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd54a" />
+            <stop offset=".55" stop-color="#ffa62b" />
+            <stop offset="1" stop-color="#f2603a" />
+          </linearGradient>
+          <linearGradient id="mascote-grad-castanha" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b3aa72" />
+            <stop offset="1" stop-color="#7d7447" />
+          </linearGradient>
+          <linearGradient id="mascote-grad-gorro" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ef4b43" />
+            <stop offset="1" stop-color="#b71c1c" />
+          </linearGradient>
+        </defs>
+
+        <ellipse
+          class="mascote-sombra"
+          cx="100"
+          cy="194"
+          rx="46"
+          ry="5"
+          fill="#3a2a16"
+          opacity=".12"
+        />
+
+        <!-- castanha (fica escondida debaixo do gorro no Natal) -->
+        <g v-if="!comGorro" class="mascote-castanha">
           <path
-            d="M118 30 C 80 8 40 30 32 66 C 24 102 46 138 86 158 C 108 170 126 164 130 148 C 133 135 124 124 118 112 C 113 103 118 96 124 92 C 148 78 160 54 148 38 C 145 33 138 31 118 30 Z"
-            fill="#f0a800"
+            d="M86 56 C 70 46 70 20 92 12 C 112 6 130 16 128 32 C 127 41 118 42 113 48 C 107 56 96 62 86 56 Z"
+            fill="url(#mascote-grad-castanha)"
             stroke="#3a2a16"
             stroke-width="4"
             stroke-linejoin="round"
           />
           <path
-            d="M62 70 C 56 74 54 80 55 86"
+            d="M90 22 C 96 17 106 16 112 19"
             fill="none"
-            stroke="#3a2a16"
+            stroke="#fff"
+            stroke-opacity=".45"
             stroke-width="3.5"
             stroke-linecap="round"
           />
           <path
-            d="M100 88 C 96 92 94 97 95 102"
-            fill="none"
+            d="M118 14 C 124 2 140 0 148 6 C 142 16 128 20 118 14 Z"
+            fill="#6aa84f"
             stroke="#3a2a16"
             stroke-width="3.5"
-            stroke-linecap="round"
+            stroke-linejoin="round"
           />
           <path
-            d="M52 128 C 64 142 86 148 108 138"
+            d="M120 13 C 128 9 136 7 144 7"
             fill="none"
             stroke="#3a2a16"
-            stroke-width="4"
+            stroke-width="2"
             stroke-linecap="round"
-          />
-          <circle cx="66" cy="52" r="5" fill="#3a2a16" />
-          <circle cx="92" cy="48" r="5" fill="#3a2a16" />
-          <circle cx="67.5" cy="53.5" r="1.6" fill="#fff" />
-          <circle cx="93.5" cy="49.5" r="1.6" fill="#fff" />
-          <path
-            d="M84 36 C 92 26 108 24 118 30"
-            fill="none"
-            stroke="#3a2a16"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-          <path
-            d="M120 30 C 132 22 148 26 152 40"
-            fill="none"
-            stroke="#3a2a16"
-            stroke-width="4"
-            stroke-linecap="round"
+            opacity=".6"
           />
         </g>
+
+        <g class="mascote-pes">
+          <ellipse
+            cx="80"
+            cy="186"
+            rx="13"
+            ry="7.5"
+            fill="#6b4226"
+            stroke="#3a2a16"
+            stroke-width="3.5"
+          />
+          <ellipse
+            cx="120"
+            cy="186"
+            rx="13"
+            ry="7.5"
+            fill="#6b4226"
+            stroke="#3a2a16"
+            stroke-width="3.5"
+          />
+        </g>
+
+        <g id="mascoteCorpo">
+          <path
+            d="M100 52 C 126 52 140 64 146 84 C 153 106 162 126 159 150 C 155 176 130 188 100 188 C 70 188 45 176 41 150 C 38 126 47 106 54 84 C 60 64 74 52 100 52 Z"
+            fill="url(#mascote-grad-corpo)"
+            stroke="#3a2a16"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M146 84 C 153 106 162 126 159 150 C 155 176 130 188 100 188 C 128 180 146 160 146 134 C 146 116 142 98 146 84 Z"
+            fill="#d9481f"
+            opacity=".22"
+          />
+          <path
+            d="M62 96 C 58 108 56 122 58 134"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity=".5"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <circle cx="128" cy="160" r="2.2" fill="#c8431f" opacity=".35" />
+          <circle cx="138" cy="150" r="1.8" fill="#c8431f" opacity=".35" />
+          <circle cx="70" cy="166" r="2" fill="#c8431f" opacity=".3" />
+        </g>
+
+        <g v-if="comGorro" class="gorro-natal">
+          <path
+            d="M60 70 C 62 36 90 16 122 18 C 150 20 170 38 175 62 C 165 58 154 58 143 64 L 141 70 Z"
+            fill="url(#mascote-grad-gorro)"
+            stroke="#3a2a16"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M78 46 C 92 30 112 24 132 26"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity=".3"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <rect
+            x="52"
+            y="60"
+            width="96"
+            height="20"
+            rx="10"
+            fill="#fff"
+            stroke="#3a2a16"
+            stroke-width="4"
+          />
+          <path
+            d="M62 70 h4 M76 66 h4 M90 72 h4 M104 66 h4 M118 72 h4 M132 67 h4"
+            stroke="#d9d4cc"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <circle cx="177" cy="66" r="10" fill="#fff" stroke="#3a2a16" stroke-width="4" />
+          <circle cx="174" cy="63" r="2.6" fill="#ece7df" />
+        </g>
+
+        <g class="mascote-rosto">
+          <g class="mascote-olhos">
+            <ellipse cx="82" cy="116" rx="7.5" ry="9.5" fill="#3a2a16" />
+            <ellipse cx="118" cy="116" rx="7.5" ry="9.5" fill="#3a2a16" />
+            <circle cx="84.5" cy="112" r="3" fill="#fff" />
+            <circle cx="120.5" cy="112" r="3" fill="#fff" />
+          </g>
+          <path
+            d="M74 101 Q 81 97 88 100"
+            fill="none"
+            stroke="#3a2a16"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M112 100 Q 119 97 126 101"
+            fill="none"
+            stroke="#3a2a16"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <ellipse cx="66" cy="134" rx="9" ry="5.5" fill="#ff5a5f" opacity=".35" />
+          <ellipse cx="134" cy="134" rx="9" ry="5.5" fill="#ff5a5f" opacity=".35" />
+          <path
+            d="M89 134 Q 100 150 111 134 Z"
+            fill="#7a2614"
+            stroke="#3a2a16"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path d="M95 141 Q 100 137 105 141 Q 100 146 95 141 Z" fill="#ff8a80" />
+        </g>
+
         <g id="mascoteBracos">
           <path
-            d="M36 96 C 22 88 16 74 18 62"
+            d="M44 138 C 30 132 22 118 24 104"
             fill="none"
             stroke="#3a2a16"
             stroke-width="6"
             stroke-linecap="round"
           />
           <path
-            d="M132 116 C 148 112 158 100 160 88"
+            d="M156 138 C 170 132 178 118 176 104"
             fill="none"
             stroke="#3a2a16"
             stroke-width="6"
             stroke-linecap="round"
           />
+          <circle cx="24" cy="100" r="8" fill="#ffc94d" stroke="#3a2a16" stroke-width="3.5" />
+          <circle cx="176" cy="100" r="8" fill="#ffc94d" stroke="#3a2a16" stroke-width="3.5" />
         </g>
       </svg>
     </button>

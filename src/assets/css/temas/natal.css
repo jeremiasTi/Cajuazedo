@@ -1,0 +1,76 @@
+/* ==========================================================================
+ * Tema de Natal — ativo de 01/12 a 26/12 (ver src/data/temas.js).
+ * Só sobrescreve variáveis e estiliza a decoração; fora do período nada daqui
+ * se aplica. Verde/vermelho das bolinhas de status NÃO mudam de propósito.
+ * ========================================================================== */
+[data-tema='natal'] {
+  --caju: #c62828;
+  --caju-claro: #e53935;
+  --caju-escuro: #8e1b1b;
+  --caju-palido: #fdecec;
+  --verde-folha: #1b6b3a;
+  --papel: #fbf7f1;
+  --linha: #ecdfd2;
+}
+
+[data-tema='natal'] .hero-titulo .rabisco path { stroke: var(--caju); }
+
+/* ---- Pisca-pisca pendurado embaixo do cabeçalho ------------------------ */
+.guirlanda {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 40px;
+  /* o fio (y=3 no SVG) fica exatamente na borda inferior do cabeçalho */
+  margin-top: -3px;
+  display: flex;
+  pointer-events: none;
+}
+.guirlanda svg { flex: 1 1 0; height: 40px; overflow: visible; }
+
+/* No Natal o próprio fio do pisca-pisca faz o papel da borda tracejada. */
+[data-tema='natal'] .topo { border-bottom-color: transparent; }
+/* espaço para as lâmpadas não encostarem no selo do hero */
+[data-tema='natal'] .hero-inner { padding-top: 70px; }
+[data-tema='natal'] .hero-carimbo { top: 52px; }
+@media (max-width: 560px) {
+  [data-tema='natal'] .hero-inner { padding-top: 52px; }
+}
+.guirlanda-lampada {
+  filter: drop-shadow(0 0 4px var(--cor));
+  animation: piscar-lampada 1.6s ease-in-out infinite;
+}
+@keyframes piscar-lampada {
+  50% { filter: none; opacity: 0.55; }
+}
+
+/* ---- Neve ---------------------------------------------------------------- */
+.tema-neve {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tema-floco {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--tamanho);
+  height: var(--tamanho);
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #c9dbea;
+  box-shadow: 0 0 4px rgba(110, 150, 190, 0.55);
+  opacity: 0.95;
+  animation: cair-neve var(--duracao) linear infinite;
+  animation-delay: var(--atraso);
+}
+@keyframes cair-neve {
+  to { transform: translate3d(var(--deriva), 105vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tema-neve { display: none; }
+}

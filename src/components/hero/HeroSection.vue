@@ -1,13 +1,18 @@
 <script setup>
 import HeroStats from '@/components/hero/HeroStats.vue';
 import MascotWidget from '@/components/hero/MascotWidget.vue';
+import { useTemaSazonal } from '@/composables/useTemaSazonal';
+
+const { tema } = useTemaSazonal();
 </script>
 
 <template>
   <section id="topo" class="hero">
     <div class="hero-inner">
       <div class="hero-texto">
-        <span class="hero-selo">Central oficial · status atualizado em cada sistema</span>
+        <span class="hero-selo">{{
+          tema?.selo ?? 'Central oficial · status atualizado em cada sistema'
+        }}</span>
 
         <h1 class="hero-titulo">
           Todos os sistemas <span class="destaque">Caju TEC</span>{{ ' ' }}

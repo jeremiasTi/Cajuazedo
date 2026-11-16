@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 
 import CajuCounter from '@/components/ui/CajuCounter.vue';
+import SeasonalGarland from '@/components/ui/SeasonalGarland.vue';
 import { useSystemsStore } from '@/stores/systems';
 import logo from '@/assets/images/logo.png';
 
@@ -50,5 +51,6 @@ function aoBuscar(evento) {
         />
       </label>
     </nav>
+    <SeasonalGarland />
   </header>
 </template>
