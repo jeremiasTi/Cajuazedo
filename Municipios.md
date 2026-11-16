@@ -3,7 +3,7 @@
 ## ARA
 - https://araioses.servidorcaju.com.br
 - https://araioseshmg.servidorcaju.com.br
-- https://araioses.servidorcajudev.com.br
+- https://araiosesdev.servidorcaju.com.br
 
 ## BRA
 - https://brasileira.servidorcaju.com.br

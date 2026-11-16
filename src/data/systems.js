@@ -65,7 +65,7 @@ const SISTEMAS_EPUB = [
     links: {
       prod: 'https://araioses.servidorcaju.com.br',
       hmg: 'https://araioseshmg.servidorcaju.com.br',
-      dev: 'https://araioses.servidorcajudev.com.br',
+      dev: 'https://araiosesdev.servidorcaju.com.br',
     },
   },
   {
