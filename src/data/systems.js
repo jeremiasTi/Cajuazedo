@@ -329,12 +329,24 @@ for (const sistema of SISTEMAS_EINST) {
 }
 
 const SISTEMAS_SAAS = [
-  { code: 'DEV', name: 'SaaS · Desenvolvimento', links: { dev: 'https://dev.servidorcaju.com.br/' } },
-  { code: 'HMG', name: 'SaaS · Homologação', links: { hmg: 'https://hmg.servidorcaju.com.br/' } },
-  { code: 'PRD', name: 'SaaS · Produção', links: { prod: 'https://servidorcaju.com.br/login' } },
-  { code: 'ADV', name: 'Apoio · Desenvolvimento', links: { dev: 'https://apoio.dev.servidorcaju.com.br/login' } },
-  { code: 'AHM', name: 'Apoio · Homologação', links: { hmg: 'https://apoio.hmg.servidorcaju.com.br/login' } },
-  { code: 'APR', name: 'Apoio · Produção', links: { prod: 'https://apoio.servidorcaju.com.br/login' } },
+  {
+    code: 'SAS',
+    name: 'SaaS',
+    links: {
+      prod: 'https://servidorcaju.com.br/login',
+      hmg: 'https://hmg.servidorcaju.com.br/',
+      dev: 'https://dev.servidorcaju.com.br/',
+    },
+  },
+  {
+    code: 'APO',
+    name: 'Apoio',
+    links: {
+      prod: 'https://apoio.servidorcaju.com.br/login',
+      hmg: 'https://apoio.hmg.servidorcaju.com.br/login',
+      dev: 'https://apoio.dev.servidorcaju.com.br/login',
+    },
+  },
 ].map((system) => ({ ...system, category: 'saas' }));
 
 const SISTEMAS_NODDA = [
