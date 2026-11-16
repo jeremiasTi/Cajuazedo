@@ -1,6 +1,6 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import SystemCard from '@/components/catalog/SystemCard.vue';
 import { useCajusStore } from '@/stores/cajus';
@@ -23,11 +23,27 @@ function montar(sistema = SISTEMA) {
   });
 }
 
+/** Simula `/api/status` respondendo o status de cada URL (padrão: online). */
+function mockStatus(statusPorUrl) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (endereco) => {
+      const url = new URL(endereco, 'http://localhost').searchParams.get('url');
+      return new Response(JSON.stringify({ url, status: statusPorUrl[url] ?? 'online' }), {
+        headers: { 'content-type': 'application/json' },
+      });
+    })
+  );
+}
+
 describe('SystemCard', () => {
   beforeEach(() => {
     localStorage.clear();
     setActivePinia(createPinia());
+    mockStatus({});
   });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it('renderiza sigla, nome e categoria do sistema', () => {
     const wrapper = montar();
@@ -62,5 +78,18 @@ describe('SystemCard', () => {
     await wrapper.findAll('.env')[0].trigger('click');
 
     expect(cajus.total).toBe(1);
+  });
+
+  it('mostra uma bolinha de status por ambiente', async () => {
+    mockStatus({ 'https://santanahmg.servidorcaju.com.br': 'indisponivel' });
+    const wrapper = montar();
+    await flushPromises();
+
+    const bolinhas = wrapper.findAll('.env-status');
+    expect(bolinhas).toHaveLength(3);
+    expect(bolinhas[0].classes()).toContain('is-online');
+    expect(bolinhas[1].classes()).toContain('is-offline');
+    expect(bolinhas[1].attributes('title')).toBe('Ambiente temporariamente indisponível');
+    expect(bolinhas[2].classes()).toContain('is-online');
   });
 });

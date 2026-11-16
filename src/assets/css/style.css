@@ -479,11 +479,6 @@ svg { display: block; }
 .card:nth-child(3n) .card-fita { background: rgba(226, 84, 62, 0.3); transform: translateX(-50%) rotate(-1.4deg); }
 
 .card-topo { display: flex; align-items: flex-start; gap: 12px; }
-.system-status { margin-left: auto; padding: 5px; flex: none; }
-.system-status .dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: #a0a0a0; }
-.system-status.is-online .dot { background: #1f9d55; animation: pulsar-status 1.4s ease-in-out infinite; }
-.system-status.is-offline .dot { background: #d64545; }
-.system-status.is-checking .dot { background: #e8912b; animation: pulsar-status 1.4s ease-in-out infinite; }
 @keyframes pulsar-status { 50% { opacity: 0.35; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 20%, transparent); } }
 .sigla {
   width: 48px; height: 48px;
@@ -553,6 +548,10 @@ svg { display: block; }
   font-size: 0.78rem;
   opacity: 0.92;
 }
+.env-status { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #a0a0a0; }
+.env-status.is-online { background: #1f9d55; color: #1f9d55; animation: pulsar-status 1.4s ease-in-out infinite; }
+.env-status.is-offline { background: #d64545; color: #d64545; animation: pulsar-status 1.4s ease-in-out infinite; }
+.env-status.is-checking { background: #e8912b; color: #e8912b; animation: pulsar-status 1.4s ease-in-out infinite; }
 .env-seta { width: 14px; height: 14px; flex: none; opacity: 0; transition: opacity 0.15s; }
 .env:hover .env-seta { opacity: 0.85; }
 

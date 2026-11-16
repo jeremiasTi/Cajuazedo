@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 
 /* jsdom não implementa matchMedia — usado por useCardTilt. */
-if (!window.matchMedia) {
+if (typeof window !== 'undefined' && !window.matchMedia) {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
     matches: false,
     media: query,

@@ -2,10 +2,12 @@
 import { AMBIENTES } from '@/data/systems';
 import { useParticles } from '@/composables/useParticles';
 import { useCajusStore } from '@/stores/cajus';
+import { classeStatus, ROTULOS_STATUS } from '@/utils/statusLabels';
 
 const props = defineProps({
   tipo: { type: String, required: true },
   url: { type: String, required: true },
+  status: { type: String, default: 'checking' },
 });
 
 const cajus = useCajusStore();
@@ -39,6 +41,13 @@ function aoAbrir(evento) {
   >
     <span class="env-tag" :style="{ background: ambiente.color }">{{ ambiente.label }}</span>
     <span class="env-url">{{ host }}</span>
+    <span
+      class="env-status"
+      :class="classeStatus(status)"
+      role="img"
+      :aria-label="ROTULOS_STATUS[status]"
+      :title="ROTULOS_STATUS[status]"
+    ></span>
     <svg
       class="env-seta"
       viewBox="0 0 24 24"
