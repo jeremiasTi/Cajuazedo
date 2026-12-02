@@ -347,6 +347,15 @@ const SISTEMAS_SAAS = [
       dev: 'https://apoio.dev.servidorcaju.com.br/login',
     },
   },
+  {
+    code: 'PNB',
+    name: 'Parnaíba',
+    links: {
+      prod: 'https://parnaiba.servidorcaju.com.br/dashboard',
+      hmg: 'https://parnaiba.hmg.servidorcaju.com.br/dashboard',
+      dev: 'https://parnaiba.dev.servidorcaju.com.br/dashboard',
+    },
+  },
 ].map((system) => ({ ...system, category: 'saas' }));
 
 const SISTEMAS_NODDA = [
