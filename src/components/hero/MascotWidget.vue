@@ -40,7 +40,20 @@ function cicloIdle() {
   temporizadorIdle = setTimeout(cicloIdle, sorteio(8000, 14000));
 }
 
+/* Intervalo mínimo entre coletas: segurar Enter (ou clicar sem parar) não vira farm de cajus. */
+const INTERVALO_COLETA_MS = 700;
+let ultimaColeta = 0;
+
+/** Enter mantido pressionado dispara cliques repetidos no botão: ignora a repetição. */
+function aoPressionarTecla(evento) {
+  if (evento.repeat) evento.preventDefault();
+}
+
 async function aoClicar(evento) {
+  const agora = Date.now();
+  if (agora - ultimaColeta < INTERVALO_COLETA_MS) return;
+  ultimaColeta = agora;
+
   const el = evento.currentTarget;
   const rect = el.getBoundingClientRect();
   confete(rect.left + rect.width / 2, rect.top + rect.height / 3, 14);
@@ -80,6 +93,7 @@ onUnmounted(() => {
       type="button"
       aria-label="Mascote caju — clique para coletar"
       @click="aoClicar"
+      @keydown="aoPressionarTecla"
       @mouseenter="aoPassarMouse"
     >
       <svg viewBox="0 0 200 200" aria-hidden="true">
