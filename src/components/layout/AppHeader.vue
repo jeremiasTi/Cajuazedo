@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 
 import CajuCounter from '@/components/ui/CajuCounter.vue';
+import MusicaNatalToggle from '@/components/ui/MusicaNatalToggle.vue';
 import SeasonalGarland from '@/components/ui/SeasonalGarland.vue';
 import { useSystemsStore } from '@/stores/systems';
 import logo from '@/assets/images/logo.png';
@@ -25,6 +26,7 @@ function aoBuscar(evento) {
 
       <div class="nav-espaco"></div>
 
+      <MusicaNatalToggle />
       <CajuCounter />
 
       <label class="busca">
