@@ -15,9 +15,8 @@ const { tema } = useTemaSazonal();
 const comGorro = computed(() => tema.value?.id === 'natal');
 const frasesIdle = () => [...TEXTO.balaoIdle, ...(tema.value?.frasesMascote ?? [])];
 
-/* Braços (do corpo até a mão). A mão da esquerda aponta para o conteúdo; a da direita acena
-   e faz um "joinha" quando o mascote é clicado. */
-const BRACOS = ['M46 144 C 40 143 35 141 31 139', 'M154 140 C 168 134 176 122 175 108'];
+/* Braços (do corpo até a mão). As duas mãos acenam; a da direita faz "joinha" ao clicar. */
+const BRACOS = ['M46 140 C 32 134 24 122 25 108', 'M154 140 C 168 134 176 122 175 108'];
 /* Luvas sempre brancas; o punho acompanha o tema (vermelho no Natal). */
 const corPunho = computed(() => (comGorro.value ? '#c62828' : '#f09000'));
 
@@ -124,128 +123,57 @@ onUnmounted(() => {
             <stop offset="1" stop-color="#b71c1c" />
           </linearGradient>
 
-          <!-- gestos da luva (sem o punho): mão aberta, joinha e indicador apontando -->
+          <!-- luvas gordinhas, no estilo do mascote: mão aberta e joinha (o punho é desenhado à parte) -->
           <g id="mao-aberta">
-            <rect
-              x="-9"
-              y="-19"
-              width="6.4"
-              height="15"
-              rx="3.2"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3"
-            />
-            <rect
-              x="-3.2"
-              y="-23"
-              width="6.4"
-              height="19"
-              rx="3.2"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3"
-            />
-            <rect
-              x="2.6"
-              y="-19"
-              width="6.4"
-              height="15"
-              rx="3.2"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3"
-            />
             <ellipse
-              cx="-10.5"
-              cy="0"
-              rx="4.2"
-              ry="6.6"
-              transform="rotate(-38 -10.5 0)"
+              cx="-11.5"
+              cy="2"
+              rx="5"
+              ry="6.5"
+              transform="rotate(-30 -11.5 2)"
               fill="#fff"
               stroke="#3a2a16"
               stroke-width="3"
             />
+            <circle cx="-6.5" cy="-9" r="5" fill="#fff" stroke="#3a2a16" stroke-width="3" />
+            <circle cx="0" cy="-12" r="5" fill="#fff" stroke="#3a2a16" stroke-width="3" />
+            <circle cx="6.5" cy="-9" r="5" fill="#fff" stroke="#3a2a16" stroke-width="3" />
             <ellipse
               cx="0"
-              cy="2"
-              rx="10.5"
-              ry="9"
+              cy="0"
+              rx="12"
+              ry="11"
               fill="#fff"
               stroke="#3a2a16"
               stroke-width="3.5"
             />
-            <path
-              d="M-4 -3 V -8 M 3 -3 V -9 M -1 -1 V 2"
-              fill="none"
-              stroke="#b9b2a6"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
+            <ellipse cx="-4" cy="-3" rx="3.5" ry="2.5" fill="#f2efe8" />
           </g>
           <g id="mao-joinha">
             <rect
-              x="-9.5"
-              y="-21"
-              width="8"
-              height="21"
-              rx="4"
+              x="-11"
+              y="-22"
+              width="10"
+              height="22"
+              rx="5"
               fill="#fff"
               stroke="#3a2a16"
               stroke-width="3"
             />
             <ellipse
               cx="0"
-              cy="3"
-              rx="11.5"
-              ry="9.5"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3.5"
-            />
-            <path
-              d="M-2 -1 H 9 M-2 3.5 H 9.5 M-2 8 H 8"
-              fill="none"
-              stroke="#b9b2a6"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </g>
-          <g id="mao-aponta">
-            <rect
-              x="-3.4"
-              y="-29"
-              width="6.8"
-              height="26"
-              rx="3.4"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3"
-            />
-            <ellipse
-              cx="-9.5"
               cy="2"
-              rx="4.2"
-              ry="6"
-              transform="rotate(-20 -9.5 2)"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3"
-            />
-            <ellipse
-              cx="0"
-              cy="3"
-              rx="10.5"
-              ry="9"
+              rx="13"
+              ry="11"
               fill="#fff"
               stroke="#3a2a16"
               stroke-width="3.5"
             />
             <path
-              d="M3 -1 C 8 -1 10 2 9 6 M3 3.5 C 7 3.5 8.5 6 7.5 9"
+              d="M-1 -2 H 9 M-1 3 H 10 M-1 8 H 8"
               fill="none"
-              stroke="#b9b2a6"
-              stroke-width="2"
+              stroke="#c9c2b6"
+              stroke-width="2.2"
               stroke-linecap="round"
             />
           </g>
@@ -431,32 +359,31 @@ onUnmounted(() => {
             stroke-width="6.5"
             stroke-linecap="round"
           />
-          <!-- esquerda: aponta (indicador esticado) para o conteúdo ao lado -->
-          <g transform="translate(22 138) rotate(-100)">
-            <g class="mascote-aponta">
-              <use href="#mao-aponta" />
+          <!-- as duas mãos acenam; a da direita vira "joinha" ao clicar no mascote -->
+          <g transform="translate(25 100)">
+            <g class="mascote-mao" style="animation-delay: 0.45s">
+              <use href="#mao-aberta" />
               <rect
-                x="-11.5"
-                y="7"
-                width="23"
-                height="10"
-                rx="5"
+                x="-9.5"
+                y="6"
+                width="19"
+                height="9"
+                rx="4.5"
                 :fill="corPunho"
                 stroke="#3a2a16"
                 stroke-width="3.5"
               />
             </g>
           </g>
-          <!-- direita: acena e vira "joinha" ao clicar -->
           <g transform="translate(175 100) scale(-1 1)">
             <g class="mascote-mao" :class="{ 'mascote-joinha': joinha }">
               <use :href="joinha ? '#mao-joinha' : '#mao-aberta'" />
               <rect
-                x="-11.5"
-                y="7"
-                width="23"
-                height="10"
-                rx="5"
+                x="-9.5"
+                y="6"
+                width="19"
+                height="9"
+                rx="4.5"
                 :fill="corPunho"
                 stroke="#3a2a16"
                 stroke-width="3.5"
