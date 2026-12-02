@@ -28,8 +28,9 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # Domínio próprio (cajuazedu.com.br) serve o site na raiz.
-          VITE_BASE: /
+          # Temporário: site em https://<usuário>.github.io/<repo>/ até o domínio próprio
+          # (cajuazedu.com.br) ser validado pelo GitHub; depois volta para `/`.
+          VITE_BASE: /${{ github.event.repository.name }}/
       # Fallback de SPA: o Pages serve 404.html para rotas desconhecidas.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
