@@ -15,7 +15,7 @@ const { tema } = useTemaSazonal();
 const comGorro = computed(() => tema.value?.id === 'natal');
 const frasesIdle = () => [...TEXTO.balaoIdle, ...(tema.value?.frasesMascote ?? [])];
 
-/* Braços (do corpo até a mão). As duas mãos acenam; a da direita faz "joinha" ao clicar. */
+/* Braços (do corpo até a mão). As duas mãos acenam, e acenam mais rápido ("festa") ao clicar. */
 const BRACOS = ['M46 140 C 32 134 24 122 25 108', 'M154 140 C 168 134 176 122 175 108'];
 /* Luvas sempre brancas; o punho acompanha o tema (vermelho no Natal). */
 const corPunho = computed(() => (comGorro.value ? '#c62828' : '#f09000'));
@@ -23,8 +23,8 @@ const corPunho = computed(() => (comGorro.value ? '#c62828' : '#f09000'));
 const balaoVisivel = ref(false);
 const balaoTexto = ref(TEXTO.balaoIdle[0]);
 const pulando = ref(false);
-const joinha = ref(false);
-let temporizadorJoinha = null;
+const festa = ref(false);
+let temporizadorFesta = null;
 
 let temporizadorOcultar = null;
 let temporizadorIdle = null;
@@ -67,9 +67,9 @@ async function aoClicar(evento) {
   pulando.value = false;
   await nextTick();
   pulando.value = true;
-  joinha.value = true;
-  clearTimeout(temporizadorJoinha);
-  temporizadorJoinha = setTimeout(() => (joinha.value = false), 1400);
+  festa.value = true;
+  clearTimeout(temporizadorFesta);
+  temporizadorFesta = setTimeout(() => (festa.value = false), 1200);
   cajus.coletar('mascote');
   falar(fraseAleatoria(TEXTO.balaoClique));
 }
@@ -85,7 +85,7 @@ onMounted(() => {
 onUnmounted(() => {
   clearTimeout(temporizadorIdle);
   clearTimeout(temporizadorOcultar);
-  clearTimeout(temporizadorJoinha);
+  clearTimeout(temporizadorFesta);
 });
 </script>
 
@@ -123,7 +123,7 @@ onUnmounted(() => {
             <stop offset="1" stop-color="#b71c1c" />
           </linearGradient>
 
-          <!-- luvas gordinhas, no estilo do mascote: mão aberta e joinha (o punho é desenhado à parte) -->
+          <!-- luvas gordinhas, no estilo do mascote: mão aberta (o punho é desenhado à parte) -->
           <g id="mao-aberta">
             <!-- polegar e três dedos em cápsula, levemente abertos em leque -->
             <rect
@@ -187,34 +187,6 @@ onUnmounted(() => {
               stroke-linecap="round"
             />
             <ellipse cx="-4.5" cy="-1" rx="3" ry="2.2" fill="#ece8de" />
-          </g>
-          <g id="mao-joinha">
-            <rect
-              x="-11"
-              y="-22"
-              width="10"
-              height="22"
-              rx="5"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3"
-            />
-            <ellipse
-              cx="0"
-              cy="2"
-              rx="13"
-              ry="11"
-              fill="#fff"
-              stroke="#3a2a16"
-              stroke-width="3.5"
-            />
-            <path
-              d="M-1 -2 H 9 M-1 3 H 10 M-1 8 H 8"
-              fill="none"
-              stroke="#c9c2b6"
-              stroke-width="2.2"
-              stroke-linecap="round"
-            />
           </g>
         </defs>
 
@@ -398,9 +370,13 @@ onUnmounted(() => {
             stroke-width="6.5"
             stroke-linecap="round"
           />
-          <!-- as duas mãos acenam; a da direita vira "joinha" ao clicar no mascote -->
+          <!-- as duas mãos acenam, mais rápido quando o mascote é clicado -->
           <g transform="translate(25 100)">
-            <g class="mascote-mao" style="animation-delay: 0.45s">
+            <g
+              class="mascote-mao"
+              :class="{ 'mascote-festa': festa }"
+              style="animation-delay: 0.45s"
+            >
               <use href="#mao-aberta" />
               <rect
                 x="-9.5"
@@ -415,8 +391,8 @@ onUnmounted(() => {
             </g>
           </g>
           <g transform="translate(175 100) scale(-1 1)">
-            <g class="mascote-mao" :class="{ 'mascote-joinha': joinha }">
-              <use :href="joinha ? '#mao-joinha' : '#mao-aberta'" />
+            <g class="mascote-mao" :class="{ 'mascote-festa': festa }">
+              <use href="#mao-aberta" />
               <rect
                 x="-9.5"
                 y="6"
