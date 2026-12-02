@@ -3,6 +3,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import SystemCard from '@/components/catalog/SystemCard.vue';
+import { reiniciarDisponibilidade } from '@/composables/useDisponibilidade';
 import { useCajusStore } from '@/stores/cajus';
 
 const SISTEMA = {
@@ -39,6 +40,7 @@ function mockStatus(statusPorUrl) {
 describe('SystemCard', () => {
   beforeEach(() => {
     localStorage.clear();
+    reiniciarDisponibilidade();
     setActivePinia(createPinia());
     mockStatus({});
   });
