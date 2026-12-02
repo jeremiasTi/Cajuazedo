@@ -306,8 +306,11 @@ svg { display: block; }
   animation: flutuar 3.2s ease-in-out infinite;
   transform-origin: 50% 80%;
 }
-.mascote svg { width: 100%; }
+.mascote svg { width: 100%; overflow: visible; }
 .mascote #mascoteBracos { transform-origin: 100px 140px; animation: acenar 3.2s ease-in-out infinite; }
+.mascote .mascote-mao { transform-box: fill-box; transform-origin: 50% 90%; animation: abanar 1.4s ease-in-out infinite alternate; }
+.mascote .mascote-aponta { transform-box: fill-box; transform-origin: 50% 90%; animation: apontar 0.8s ease-in-out infinite alternate; }
+.mascote .mascote-joinha { animation: joinha-pulo 0.5s ease-out; }
 .mascote .mascote-olhos { transform-box: fill-box; transform-origin: center; animation: piscar-olhos 4.5s infinite; }
 .mascote:hover { animation-play-state: paused; }
 .mascote:hover #mascoteBracos { animation-play-state: paused; }
@@ -699,6 +702,19 @@ footer { border-top: 2px dashed var(--linha); background: var(--papel-claro); }
 @keyframes piscar-olhos {
   0%, 92%, 100% { transform: scaleY(1); }
   95% { transform: scaleY(0.1); }
+}
+@keyframes apontar {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+@keyframes joinha-pulo {
+  0% { transform: scale(0.7) rotate(0deg); }
+  60% { transform: scale(1.25) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes abanar {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
 }
 @keyframes acenar {
   0%, 100% { transform: rotate(0deg); }
