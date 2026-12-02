@@ -16,7 +16,6 @@ const FALAS = [
   'Sem testes, sem medo',
 ];
 const fala = FALAS[Math.floor(Math.random() * FALAS.length)];
-const larguraFala = Math.round(fala.length * 8.6 + 28);
 
 /* Três renas em formação: x, y, escala, atraso do galope e brilho do nariz. */
 const RENAS = [
@@ -563,31 +562,8 @@ onUnmounted(() => clearTimeout(temporizador));
         stroke-width="4"
         stroke-linecap="round"
       />
-
-      <!-- fala -->
-      <g class="treno-fala">
-        <rect
-          :x="552 - larguraFala / 2"
-          y="-36"
-          :width="larguraFala"
-          height="28"
-          rx="14"
-          fill="#fff"
-          stroke="#3a2a16"
-          stroke-width="2.5"
-        />
-        <path
-          d="M540 -8 l8 11 l6 -11"
-          fill="#fff"
-          stroke="#3a2a16"
-          stroke-width="2.5"
-          stroke-linejoin="round"
-        />
-        <path d="M542 -10 h10" stroke="#fff" stroke-width="4" />
-        <text x="552" y="-17" text-anchor="middle" font-size="17" font-weight="700" fill="#3a2a16">
-          {{ fala }}
-        </text>
-      </g>
     </svg>
+    <!-- fala em HTML: texto nítido, com quebra de linha automática -->
+    <p class="treno-fala">{{ fala }}</p>
   </div>
 </template>
