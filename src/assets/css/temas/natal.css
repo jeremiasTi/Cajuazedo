@@ -15,30 +15,21 @@
 
 [data-tema='natal'] .hero-titulo .rabisco path { stroke: var(--caju); }
 
-/* ---- Pisca-pisca pendurado embaixo do cabeçalho ------------------------ */
+/* ---- Pisca-pisca: faixa fina dentro do cabeçalho ------------------------
+ * Fica no fluxo do cabeçalho (não pendura sobre o conteúdo ao rolar a página). */
 .guirlanda {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: 40px;
-  /* o fio (y=3 no SVG) fica exatamente na borda inferior do cabeçalho */
-  margin-top: -3px;
+  height: 24px;
+  margin-top: -6px;
   display: flex;
+  overflow: hidden;
   pointer-events: none;
 }
-.guirlanda svg { flex: 1 1 0; height: 40px; overflow: visible; }
+.guirlanda svg { flex: 1 1 0; height: 24px; }
 
 /* No Natal o próprio fio do pisca-pisca faz o papel da borda tracejada. */
 [data-tema='natal'] .topo { border-bottom-color: transparent; }
-/* espaço para as lâmpadas não encostarem no selo do hero */
-[data-tema='natal'] .hero-inner { padding-top: 70px; }
-[data-tema='natal'] .hero-carimbo { top: 52px; }
-@media (max-width: 560px) {
-  [data-tema='natal'] .hero-inner { padding-top: 52px; }
-}
 .guirlanda-lampada {
-  filter: drop-shadow(0 0 4px var(--cor));
+  filter: drop-shadow(0 0 3px var(--cor));
   animation: piscar-lampada 1.6s ease-in-out infinite;
 }
 @keyframes piscar-lampada {
@@ -73,4 +64,60 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tema-neve { display: none; }
+}
+
+/* ---- Trenó do caju Papai Noel (uma vez por ano por visitante) ------------ */
+.treno {
+  position: fixed;
+  top: 22vh;
+  left: 0;
+  z-index: 95;
+  width: min(880px, 96vw);
+  pointer-events: none;
+  animation: treno-voar 12s linear forwards;
+}
+.treno-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: treno-balancar 1.6s ease-in-out infinite;
+}
+.treno-fala text { font-family: var(--fonte-manuscrita); }
+.treno-nariz { animation: treno-nariz 0.8s ease-in-out infinite alternate; }
+.treno-brilho {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: treno-brilhar 0.9s ease-in-out infinite alternate;
+}
+.treno-noel { transform-box: fill-box; transform-origin: 50% 100%; animation: treno-noel 1.6s ease-in-out infinite; }
+.treno-fala { animation: treno-fala 12s linear forwards; }
+
+/* x desce linearmente de fora da direita até fora da esquerda; y faz um arco suave. */
+@keyframes treno-voar {
+  0% { transform: translate(100vw, 6vh); }
+  50% { transform: translate(calc(50vw - 50%), -4vh); }
+  100% { transform: translate(-100%, 6vh); }
+}
+@keyframes treno-balancar {
+  50% { transform: translateY(-10px) rotate(-1.2deg); }
+}
+@keyframes treno-noel {
+  50% { transform: rotate(-2deg); }
+}
+@keyframes treno-nariz {
+  from { filter: drop-shadow(0 0 2px #ff3b30); }
+  to { filter: drop-shadow(0 0 9px #ff3b30); }
+}
+@keyframes treno-brilhar {
+  from { opacity: 0.25; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+@keyframes treno-fala {
+  0%, 22% { opacity: 0; }
+  28%, 72% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treno { display: none; }
 }

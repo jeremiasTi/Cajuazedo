@@ -7,10 +7,11 @@ const { tema } = useTemaSazonal();
 
 /* Cores de caju maduro: vermelho, laranja, amarelo e vermelho escuro. */
 const CORES = ['#e2543e', '#f59a23', '#fbc531', '#c0392b'];
+/* y acompanha a curva do fio (M0 3 Q 60 12 120 3) para a lâmpada ficar pendurada nele. */
 const POSICOES = [
-  { x: 30, y: 13, giro: -12 },
-  { x: 60, y: 17, giro: 0 },
-  { x: 90, y: 13, giro: 12 },
+  { x: 30, y: 6.4, giro: -10 },
+  { x: 60, y: 7.5, giro: 0 },
+  { x: 90, y: 6.4, giro: 10 },
 ];
 
 /* Cada trecho tem ~120px; a quantidade acompanha a largura da tela para o
@@ -48,20 +49,18 @@ onUnmounted(() => observador?.disconnect());
 
 <template>
   <div v-if="tema?.id === 'natal'" ref="el" class="guirlanda" aria-hidden="true">
-    <svg v-for="(lampadas, i) in trechos" :key="i" viewBox="0 0 120 40" preserveAspectRatio="none">
+    <svg v-for="(lampadas, i) in trechos" :key="i" viewBox="0 0 120 24" preserveAspectRatio="none">
       <path
-        d="M0 3 Q 60 30 120 3"
+        d="M0 3 Q 60 12 120 3"
         fill="none"
         stroke="#3a2a16"
-        stroke-width="2"
+        stroke-width="1.5"
         stroke-linecap="round"
       />
-      <circle cx="0" cy="3" r="2.6" fill="#3a2a16" />
-      <circle cx="120" cy="3" r="2.6" fill="#3a2a16" />
       <g
         v-for="(l, j) in lampadas"
         :key="j"
-        :transform="`translate(${l.x} ${l.y}) rotate(${l.giro})`"
+        :transform="`translate(${l.x} ${l.y}) rotate(${l.giro}) scale(0.62)`"
       >
         <!-- castanha: o "soquete" preso no fio -->
         <path
