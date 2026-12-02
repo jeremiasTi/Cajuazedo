@@ -22,6 +22,8 @@ function statusApi() {
 }
 
 export default defineConfig({
+  // No GitHub Pages o site fica em /<repo>/ (definido via VITE_BASE no workflow).
+  base: process.env.VITE_BASE || '/',
   plugins: [vue(), statusApi()],
   resolve: {
     alias: {
