@@ -125,29 +125,68 @@ onUnmounted(() => {
 
           <!-- luvas gordinhas, no estilo do mascote: mão aberta e joinha (o punho é desenhado à parte) -->
           <g id="mao-aberta">
-            <ellipse
-              cx="-11.5"
-              cy="2"
-              rx="5"
-              ry="6.5"
-              transform="rotate(-30 -11.5 2)"
+            <!-- polegar e três dedos em cápsula, levemente abertos em leque -->
+            <rect
+              x="-4.5"
+              y="-12"
+              width="9"
+              height="15"
+              rx="4.5"
+              transform="translate(-10 3) rotate(-52)"
               fill="#fff"
               stroke="#3a2a16"
               stroke-width="3"
             />
-            <circle cx="-6.5" cy="-9" r="5" fill="#fff" stroke="#3a2a16" stroke-width="3" />
-            <circle cx="0" cy="-12" r="5" fill="#fff" stroke="#3a2a16" stroke-width="3" />
-            <circle cx="6.5" cy="-9" r="5" fill="#fff" stroke="#3a2a16" stroke-width="3" />
+            <rect
+              x="-4"
+              y="-16"
+              width="8"
+              height="18"
+              rx="4"
+              transform="translate(-6.5 -4) rotate(-17)"
+              fill="#fff"
+              stroke="#3a2a16"
+              stroke-width="3"
+            />
+            <rect
+              x="-4"
+              y="-19"
+              width="8"
+              height="21"
+              rx="4"
+              transform="translate(0 -5)"
+              fill="#fff"
+              stroke="#3a2a16"
+              stroke-width="3"
+            />
+            <rect
+              x="-4"
+              y="-16"
+              width="8"
+              height="18"
+              rx="4"
+              transform="translate(6.5 -4) rotate(17)"
+              fill="#fff"
+              stroke="#3a2a16"
+              stroke-width="3"
+            />
             <ellipse
               cx="0"
-              cy="0"
-              rx="12"
-              ry="11"
+              cy="1"
+              rx="11.5"
+              ry="10"
               fill="#fff"
               stroke="#3a2a16"
               stroke-width="3.5"
             />
-            <ellipse cx="-4" cy="-3" rx="3.5" ry="2.5" fill="#f2efe8" />
+            <path
+              d="M-3.4 -7 V -2 M 3.4 -7 V -2"
+              fill="none"
+              stroke="#c9c2b6"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <ellipse cx="-4.5" cy="-1" rx="3" ry="2.2" fill="#ece8de" />
           </g>
           <g id="mao-joinha">
             <rect
