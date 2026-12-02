@@ -16,6 +16,7 @@ export const TEXTO = {
     'Você sabia? Eu vim direto de Cajueiro da Praia!',
     'Clica nos botões verdes, são os de produção!',
     'clica aqui seu lindo.',
+    'Segunda-feira dá certo!',
   ],
   balaoClique: [
     'Aí! pai para!',
