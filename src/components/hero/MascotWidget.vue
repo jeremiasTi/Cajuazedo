@@ -462,23 +462,6 @@ onUnmounted(() => {
           <text class="porta-legenda" x="145" y="167" text-anchor="middle" fill="#fff">
             {{ TEXTO.legendaPorta }}
           </text>
-
-          <!-- mão segurando a beirada da porta -->
-          <ellipse
-            cx="100"
-            cy="156"
-            rx="9"
-            ry="12"
-            fill="#fff"
-            stroke="#3a2a16"
-            stroke-width="3.5"
-          />
-          <path
-            d="M94 152 H 104 M 94 160 H 104"
-            stroke="#c9c2b6"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
         </g>
       </svg>
     </button>
