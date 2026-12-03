@@ -20,6 +20,13 @@ const BRACOS = ['M46 140 C 32 134 24 122 25 108', 'M154 140 C 168 134 176 122 17
 /* Luvas sempre brancas; o punho acompanha o tema (vermelho no Natal). */
 const corPunho = computed(() => (comGorro.value ? '#c62828' : '#f09000'));
 
+/* No Natal o caju espia de trás de uma porta, que leva uma plaquinha com o recado. */
+const rotuloMascote = computed(() =>
+  comGorro.value
+    ? `Mascote caju atrás da porta: ${TEXTO.placaPorta.join(' ')} (${TEXTO.legendaPorta}) — clique para coletar`
+    : 'Mascote caju — clique para coletar'
+);
+
 const balaoVisivel = ref(false);
 const balaoTexto = ref(TEXTO.balaoIdle[0]);
 const pulando = ref(false);
@@ -102,7 +109,7 @@ onUnmounted(() => {
       class="mascote"
       :class="{ pulo: pulando }"
       type="button"
-      aria-label="Mascote caju — clique para coletar"
+      :aria-label="rotuloMascote"
       @click="aoClicar"
       @keydown="aoPressionarTecla"
       @mouseenter="aoPassarMouse"
@@ -200,211 +207,278 @@ onUnmounted(() => {
           opacity=".12"
         />
 
-        <!-- castanha (fica escondida debaixo do gorro no Natal) -->
-        <g v-if="!comGorro" class="mascote-castanha">
-          <path
-            d="M86 56 C 70 46 70 20 92 12 C 112 6 130 16 128 32 C 127 41 118 42 113 48 C 107 56 96 62 86 56 Z"
-            fill="url(#mascote-grad-castanha)"
-            stroke="#3a2a16"
-            stroke-width="4"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M90 22 C 96 17 106 16 112 19"
-            fill="none"
-            stroke="#fff"
-            stroke-opacity=".45"
-            stroke-width="3.5"
-            stroke-linecap="round"
-          />
-          <path
-            d="M118 14 C 124 2 140 0 148 6 C 142 16 128 20 118 14 Z"
-            fill="#6aa84f"
-            stroke="#3a2a16"
-            stroke-width="3.5"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M120 13 C 128 9 136 7 144 7"
-            fill="none"
-            stroke="#3a2a16"
-            stroke-width="2"
-            stroke-linecap="round"
-            opacity=".6"
-          />
+        <g :transform="comGorro ? 'translate(-36 0)' : undefined">
+          <!-- castanha (fica escondida debaixo do gorro no Natal) -->
+          <g v-if="!comGorro" class="mascote-castanha">
+            <path
+              d="M86 56 C 70 46 70 20 92 12 C 112 6 130 16 128 32 C 127 41 118 42 113 48 C 107 56 96 62 86 56 Z"
+              fill="url(#mascote-grad-castanha)"
+              stroke="#3a2a16"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M90 22 C 96 17 106 16 112 19"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".45"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M118 14 C 124 2 140 0 148 6 C 142 16 128 20 118 14 Z"
+              fill="#6aa84f"
+              stroke="#3a2a16"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M120 13 C 128 9 136 7 144 7"
+              fill="none"
+              stroke="#3a2a16"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity=".6"
+            />
+          </g>
+
+          <g class="mascote-pes">
+            <ellipse
+              cx="80"
+              cy="186"
+              rx="13"
+              ry="7.5"
+              fill="#6b4226"
+              stroke="#3a2a16"
+              stroke-width="3.5"
+            />
+            <ellipse
+              cx="120"
+              cy="186"
+              rx="13"
+              ry="7.5"
+              fill="#6b4226"
+              stroke="#3a2a16"
+              stroke-width="3.5"
+            />
+          </g>
+
+          <g id="mascoteCorpo">
+            <path
+              d="M100 52 C 126 52 140 64 146 84 C 153 106 162 126 159 150 C 155 176 130 188 100 188 C 70 188 45 176 41 150 C 38 126 47 106 54 84 C 60 64 74 52 100 52 Z"
+              fill="url(#mascote-grad-corpo)"
+              stroke="#3a2a16"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M146 84 C 153 106 162 126 159 150 C 155 176 130 188 100 188 C 128 180 146 160 146 134 C 146 116 142 98 146 84 Z"
+              fill="#d9481f"
+              opacity=".22"
+            />
+            <path
+              d="M62 96 C 58 108 56 122 58 134"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".5"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <circle cx="128" cy="160" r="2.2" fill="#c8431f" opacity=".35" />
+            <circle cx="138" cy="150" r="1.8" fill="#c8431f" opacity=".35" />
+            <circle cx="70" cy="166" r="2" fill="#c8431f" opacity=".3" />
+          </g>
+
+          <g v-if="comGorro" class="gorro-natal">
+            <path
+              d="M60 70 C 62 36 90 16 122 18 C 150 20 170 38 175 62 C 165 58 154 58 143 64 L 141 70 Z"
+              fill="url(#mascote-grad-gorro)"
+              stroke="#3a2a16"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M78 46 C 92 30 112 24 132 26"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".3"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <rect
+              x="52"
+              y="60"
+              width="96"
+              height="20"
+              rx="10"
+              fill="#fff"
+              stroke="#3a2a16"
+              stroke-width="4"
+            />
+            <path
+              d="M62 70 h4 M76 66 h4 M90 72 h4 M104 66 h4 M118 72 h4 M132 67 h4"
+              stroke="#d9d4cc"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <circle cx="177" cy="66" r="10" fill="#fff" stroke="#3a2a16" stroke-width="4" />
+            <circle cx="174" cy="63" r="2.6" fill="#ece7df" />
+          </g>
+
+          <g class="mascote-rosto">
+            <g class="mascote-olhos">
+              <ellipse cx="82" cy="116" rx="7.5" ry="9.5" fill="#3a2a16" />
+              <ellipse cx="118" cy="116" rx="7.5" ry="9.5" fill="#3a2a16" />
+              <circle cx="84.5" cy="112" r="3" fill="#fff" />
+              <circle cx="120.5" cy="112" r="3" fill="#fff" />
+            </g>
+            <path
+              d="M74 101 Q 81 97 88 100"
+              fill="none"
+              stroke="#3a2a16"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M112 100 Q 119 97 126 101"
+              fill="none"
+              stroke="#3a2a16"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <ellipse cx="66" cy="134" rx="9" ry="5.5" fill="#ff5a5f" opacity=".35" />
+            <ellipse cx="134" cy="134" rx="9" ry="5.5" fill="#ff5a5f" opacity=".35" />
+            <path
+              d="M89 134 Q 100 150 111 134 Z"
+              fill="#7a2614"
+              stroke="#3a2a16"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path d="M95 141 Q 100 137 105 141 Q 100 146 95 141 Z" fill="#ff8a80" />
+          </g>
+
+          <g id="mascoteBracos">
+            <!-- braços: tubo com contorno, na cor do corpo -->
+            <path
+              v-for="(braco, i) in BRACOS"
+              :key="`b${i}`"
+              :d="braco"
+              fill="none"
+              stroke="#3a2a16"
+              stroke-width="13"
+              stroke-linecap="round"
+            />
+            <path
+              v-for="(braco, i) in BRACOS"
+              :key="`c${i}`"
+              :d="braco"
+              fill="none"
+              stroke="#ffae33"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+            <!-- as duas mãos acenam, mais rápido quando o mascote é clicado -->
+            <g transform="translate(25 100)">
+              <g
+                class="mascote-mao"
+                :class="{ 'mascote-festa': festa }"
+                style="animation-delay: 0.45s"
+              >
+                <use href="#mao-aberta" />
+                <rect
+                  x="-9.5"
+                  y="6"
+                  width="19"
+                  height="9"
+                  rx="4.5"
+                  :fill="corPunho"
+                  stroke="#3a2a16"
+                  stroke-width="3.5"
+                />
+              </g>
+            </g>
+            <g transform="translate(175 100) scale(-1 1)">
+              <g class="mascote-mao" :class="{ 'mascote-festa': festa }">
+                <use href="#mao-aberta" />
+                <rect
+                  x="-9.5"
+                  y="6"
+                  width="19"
+                  height="9"
+                  rx="4.5"
+                  :fill="corPunho"
+                  stroke="#3a2a16"
+                  stroke-width="3.5"
+                />
+              </g>
+            </g>
+          </g>
         </g>
 
-        <g class="mascote-pes">
-          <ellipse
-            cx="80"
-            cy="186"
-            rx="13"
-            ry="7.5"
-            fill="#6b4226"
-            stroke="#3a2a16"
-            stroke-width="3.5"
-          />
-          <ellipse
-            cx="120"
-            cy="186"
-            rx="13"
-            ry="7.5"
-            fill="#6b4226"
-            stroke="#3a2a16"
-            stroke-width="3.5"
-          />
-        </g>
-
-        <g id="mascoteCorpo">
-          <path
-            d="M100 52 C 126 52 140 64 146 84 C 153 106 162 126 159 150 C 155 176 130 188 100 188 C 70 188 45 176 41 150 C 38 126 47 106 54 84 C 60 64 74 52 100 52 Z"
-            fill="url(#mascote-grad-corpo)"
-            stroke="#3a2a16"
-            stroke-width="4"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M146 84 C 153 106 162 126 159 150 C 155 176 130 188 100 188 C 128 180 146 160 146 134 C 146 116 142 98 146 84 Z"
-            fill="#d9481f"
-            opacity=".22"
-          />
-          <path
-            d="M62 96 C 58 108 56 122 58 134"
-            fill="none"
-            stroke="#fff"
-            stroke-opacity=".5"
-            stroke-width="6"
-            stroke-linecap="round"
-          />
-          <circle cx="128" cy="160" r="2.2" fill="#c8431f" opacity=".35" />
-          <circle cx="138" cy="150" r="1.8" fill="#c8431f" opacity=".35" />
-          <circle cx="70" cy="166" r="2" fill="#c8431f" opacity=".3" />
-        </g>
-
-        <g v-if="comGorro" class="gorro-natal">
-          <path
-            d="M60 70 C 62 36 90 16 122 18 C 150 20 170 38 175 62 C 165 58 154 58 143 64 L 141 70 Z"
-            fill="url(#mascote-grad-gorro)"
-            stroke="#3a2a16"
-            stroke-width="4"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M78 46 C 92 30 112 24 132 26"
-            fill="none"
-            stroke="#fff"
-            stroke-opacity=".3"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
+        <!-- porta de Natal: desenhada por cima, o caju fica espiando pela beirada -->
+        <g v-if="comGorro" class="porta-natal">
+          <rect x="96" y="4" width="98" height="190" rx="6" fill="#6b4226" />
           <rect
-            x="52"
-            y="60"
-            width="96"
-            height="20"
-            rx="10"
+            x="101"
+            y="9"
+            width="88"
+            height="185"
+            rx="3"
+            fill="#a8692f"
+            stroke="#3a2a16"
+            stroke-width="4"
+          />
+          <path
+            d="M112 20 H 178 V 52 H 112 Z M 112 144 H 178 V 182 H 112 Z"
+            fill="none"
+            stroke="#6b4226"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <circle cx="114" cy="136" r="5" fill="#ffd54a" stroke="#3a2a16" stroke-width="3" />
+
+          <!-- guirlanda -->
+          <circle cx="145" cy="36" r="12" fill="none" stroke="#1b6b3a" stroke-width="8" />
+          <circle cx="145" cy="48" r="4.5" fill="#c62828" />
+
+          <!-- plaquinha com o recado -->
+          <rect
+            x="106"
+            y="58"
+            width="78"
+            height="68"
+            rx="7"
             fill="#fff"
             stroke="#3a2a16"
-            stroke-width="4"
-          />
-          <path
-            d="M62 70 h4 M76 66 h4 M90 72 h4 M104 66 h4 M118 72 h4 M132 67 h4"
-            stroke="#d9d4cc"
             stroke-width="3"
-            stroke-linecap="round"
           />
-          <circle cx="177" cy="66" r="10" fill="#fff" stroke="#3a2a16" stroke-width="4" />
-          <circle cx="174" cy="63" r="2.6" fill="#ece7df" />
-        </g>
+          <text class="porta-placa" text-anchor="middle" fill="#3a2a16">
+            <tspan v-for="(linha, i) in TEXTO.placaPorta" :key="linha" x="145" :y="73 + i * 15">
+              {{ linha }}
+            </tspan>
+          </text>
 
-        <g class="mascote-rosto">
-          <g class="mascote-olhos">
-            <ellipse cx="82" cy="116" rx="7.5" ry="9.5" fill="#3a2a16" />
-            <ellipse cx="118" cy="116" rx="7.5" ry="9.5" fill="#3a2a16" />
-            <circle cx="84.5" cy="112" r="3" fill="#fff" />
-            <circle cx="120.5" cy="112" r="3" fill="#fff" />
-          </g>
-          <path
-            d="M74 101 Q 81 97 88 100"
-            fill="none"
-            stroke="#3a2a16"
-            stroke-width="3"
-            stroke-linecap="round"
-          />
-          <path
-            d="M112 100 Q 119 97 126 101"
-            fill="none"
-            stroke="#3a2a16"
-            stroke-width="3"
-            stroke-linecap="round"
-          />
-          <ellipse cx="66" cy="134" rx="9" ry="5.5" fill="#ff5a5f" opacity=".35" />
-          <ellipse cx="134" cy="134" rx="9" ry="5.5" fill="#ff5a5f" opacity=".35" />
-          <path
-            d="M89 134 Q 100 150 111 134 Z"
-            fill="#7a2614"
-            stroke="#3a2a16"
-            stroke-width="3"
-            stroke-linejoin="round"
-          />
-          <path d="M95 141 Q 100 137 105 141 Q 100 146 95 141 Z" fill="#ff8a80" />
-        </g>
+          <text class="porta-legenda" x="145" y="167" text-anchor="middle" fill="#fff">
+            {{ TEXTO.legendaPorta }}
+          </text>
 
-        <g id="mascoteBracos">
-          <!-- braços: tubo com contorno, na cor do corpo -->
-          <path
-            v-for="(braco, i) in BRACOS"
-            :key="`b${i}`"
-            :d="braco"
-            fill="none"
+          <!-- mão segurando a beirada da porta -->
+          <ellipse
+            cx="100"
+            cy="156"
+            rx="9"
+            ry="12"
+            fill="#fff"
             stroke="#3a2a16"
-            stroke-width="13"
-            stroke-linecap="round"
+            stroke-width="3.5"
           />
           <path
-            v-for="(braco, i) in BRACOS"
-            :key="`c${i}`"
-            :d="braco"
-            fill="none"
-            stroke="#ffae33"
-            stroke-width="6.5"
+            d="M94 152 H 104 M 94 160 H 104"
+            stroke="#c9c2b6"
+            stroke-width="2"
             stroke-linecap="round"
           />
-          <!-- as duas mãos acenam, mais rápido quando o mascote é clicado -->
-          <g transform="translate(25 100)">
-            <g
-              class="mascote-mao"
-              :class="{ 'mascote-festa': festa }"
-              style="animation-delay: 0.45s"
-            >
-              <use href="#mao-aberta" />
-              <rect
-                x="-9.5"
-                y="6"
-                width="19"
-                height="9"
-                rx="4.5"
-                :fill="corPunho"
-                stroke="#3a2a16"
-                stroke-width="3.5"
-              />
-            </g>
-          </g>
-          <g transform="translate(175 100) scale(-1 1)">
-            <g class="mascote-mao" :class="{ 'mascote-festa': festa }">
-              <use href="#mao-aberta" />
-              <rect
-                x="-9.5"
-                y="6"
-                width="19"
-                height="9"
-                rx="4.5"
-                :fill="corPunho"
-                stroke="#3a2a16"
-                stroke-width="3.5"
-              />
-            </g>
-          </g>
         </g>
       </svg>
     </button>

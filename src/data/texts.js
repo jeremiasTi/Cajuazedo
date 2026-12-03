@@ -7,6 +7,9 @@ export const TEXTO = {
   buscaVazia: 'Nenhum resultado para',
   categoriaVazia: 'Nenhum resultado nesta categoria.',
   toastColeta: '+1 caju coletado!',
+  /** Recado na porta do mascote no Natal (uma entrada por linha da plaquinha). */
+  placaPorta: ['Estou', 'escutando', 'sons', 'natalinos'],
+  legendaPorta: 'escuta ativa',
   balaoIdle: [
     'Oi! Me clica pra coletar cajus!',
     'Cada link aberto vale +1 caju, hein?',
