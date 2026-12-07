@@ -26,6 +26,7 @@ export const TEMAS = [
       'Esse gorro combina comigo, né?',
       'Caju natalino é o mais docinho!',
       'Já deixou seu deploy pronto pro recesso?',
+      'Fiz deploy de piada sem testar. Já fiz rollback.',
     ],
   },
 ];

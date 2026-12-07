@@ -16,7 +16,7 @@ export const TEXTO = {
     'Parabéns! O Papai Noel fez merge direto na main. Boa sorte!',
   ],
   recompensasPresente: [
-    'Parabéns! Você ganhou o direito de segurar o saco do Papai Noel!',
+    'Parabéns! Você vai desembaraçar o pisca-pisca da firma inteira.',
     'Parabéns! Você ganhou um bug em produção às 17h59 de sexta.',
     'Parabéns! Você ganhou uma reunião que podia ter sido um e-mail.',
     'Parabéns! Seu deploy de Natal passou em tudo, menos em produção.',
