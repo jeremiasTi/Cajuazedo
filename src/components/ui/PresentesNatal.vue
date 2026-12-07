@@ -11,8 +11,9 @@ const DIAS_COM_PRESENTE = [1];
 const ESPERA_MIN = 8000;
 const ESPERA_MAX = 25000;
 const TEMPO_NA_TELA = 7000;
-/* Chance de sair um dos prêmios principais. */
-const CHANCE_PRINCIPAL = 0.6;
+/* Chance de cada prêmio principal, na ordem de TEXTO.premiosPrincipais.
+ * O que sobra é dividido entre as outras recompensas. */
+const CHANCES_PRINCIPAIS = [0.15, 0.2];
 
 const { tema } = useTemaSazonal();
 const cajus = useCajusStore();
@@ -39,12 +40,20 @@ function sumir() {
   agendar();
 }
 
+function sortearPremio() {
+  let sorteio = Math.random();
+  for (const [i, chance] of CHANCES_PRINCIPAIS.entries()) {
+    if (sorteio < chance) return TEXTO.premiosPrincipais[i];
+    sorteio -= chance;
+  }
+  const lista = TEXTO.recompensasPresente;
+  return lista[Math.floor(Math.random() * lista.length)];
+}
+
 async function abrir() {
   clearTimeout(temporizador);
   presente.value = null;
-  const lista =
-    Math.random() < CHANCE_PRINCIPAL ? TEXTO.premiosPrincipais : TEXTO.recompensasPresente;
-  premio.value = lista[Math.floor(Math.random() * lista.length)];
+  premio.value = sortearPremio();
   cajus.coletar('presente');
   await nextTick();
   botaoFechar.value?.focus();
