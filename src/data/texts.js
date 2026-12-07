@@ -19,6 +19,7 @@ export const TEXTO = {
     'Parabéns! Você ganhou o direito de segurar o saco do Papai Noel!',
     'Parabéns! Você ganhou um bug em produção às 17h59 de sexta.',
     'Parabéns! Você ganhou uma reunião que podia ter sido um e-mail.',
+    'Parabéns! Seu deploy de Natal passou em tudo, menos em produção.',
   ],
   balaoIdle: [
     'Oi! Me clica pra coletar cajus!',
