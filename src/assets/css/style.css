@@ -646,7 +646,8 @@ svg { display: block; }
   height: var(--tam);
   animation: cair var(--duracao) linear forwards;
 }
-.chuva svg { width: 100%; height: 100%; }
+.chuva svg,
+.chuva img { width: 100%; height: 100%; object-fit: contain; }
 
 /* [14] Rodapé ------------------------------------------------------------- */
 footer { border-top: 2px dashed var(--linha); background: var(--papel-claro); }

@@ -1,11 +1,14 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
 
+import imagemChuvaNatal from '@/assets/images/caju-assustado-natal.png';
 import { useParticles } from '@/composables/useParticles';
+import { useTemaSazonal } from '@/composables/useTemaSazonal';
 import { sorteio } from '@/utils/rng';
 
 const camada = ref(null);
 const { registrar, deregistrar } = useParticles();
+const { tema } = useTemaSazonal();
 
 /* SVG constante e interno — nunca recebe conteúdo do usuário. */
 const SVG_CAJU =
@@ -53,8 +56,10 @@ function chuva(duracao = 3500) {
     el.style.color = CORES[Math.floor(Math.random() * CORES.length)];
     el.style.setProperty('--rot', `${sorteio(-360, 360)}deg`);
     el.style.setProperty('--duracao', `${sorteio(2.2, 4)}s`);
-    el.style.setProperty('--tam', `${sorteio(22, 44)}px`);
-    el.innerHTML = SVG_CAJU;
+    // No Natal cai o caju assustado, um pouco maior para dar para ver a cara dele.
+    const natal = tema.value?.id === 'natal';
+    el.style.setProperty('--tam', `${natal ? sorteio(40, 72) : sorteio(22, 44)}px`);
+    el.innerHTML = natal ? `<img src="${imagemChuvaNatal}" alt="" />` : SVG_CAJU;
     camada.value.appendChild(el);
     setTimeout(() => el.remove(), 4200);
   }, 90);
