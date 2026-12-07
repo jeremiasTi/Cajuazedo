@@ -12,8 +12,8 @@ export const TEXTO = {
   legendaPorta: 'escuta ativa',
   /** Prêmios sorteados ao abrir um presente surpresa no Natal. */
   premiosPrincipais: [
-    'Parabéns! Você recebeu um cajupica!',
-    'Parabéns! Você recebeu um cajuxibata grossa!',
+    'Parabéns! Você ganhou um panetone vencido do Natal passado.',
+    'Parabéns! O Papai Noel fez merge direto na main. Boa sorte!',
   ],
   recompensasPresente: [
     'Parabéns! Você ganhou o direito de segurar o saco do Papai Noel!',
