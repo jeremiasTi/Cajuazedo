@@ -186,3 +186,71 @@
   font-size: 15px;
   font-weight: 700;
 }
+
+/* ---- Presentes surpresa -------------------------------------------------- */
+.presente-surpresa {
+  position: fixed;
+  z-index: 50;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation:
+    presente-surgir 0.45s ease-out,
+    presente-balancar 1.2s ease-in-out 0.45s infinite;
+}
+@keyframes presente-surgir {
+  from { transform: scale(0); }
+  70% { transform: scale(1.2); }
+}
+@keyframes presente-balancar {
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presente-surpresa { animation: none; }
+}
+
+.premio-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(30, 12, 8, 0.7);
+}
+.premio-cartao {
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 28px 24px;
+  text-align: center;
+  background: #fffaf2;
+  border: 5px solid #c62828;
+  border-radius: 22px;
+  animation: presente-surgir 0.45s ease-out;
+}
+.premio-img { display: block; width: 240px; max-width: 100%; height: 280px; object-fit: cover; margin: 0 auto; }
+.premio-texto {
+  margin: 12px 0 20px;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #8e1b1b;
+}
+.premio-fechar {
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #1b6b3a;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .premio-cartao { animation: none; }
+}

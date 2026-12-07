@@ -10,6 +10,16 @@ export const TEXTO = {
   /** Recado na porta do mascote no Natal (uma entrada por linha da plaquinha). */
   placaPorta: ['Estou', 'escutando', 'sons', 'natalinos'],
   legendaPorta: 'escuta ativa',
+  /** Prêmios sorteados ao abrir um presente surpresa no Natal. */
+  premiosPrincipais: [
+    'Parabéns! Você recebeu um cajupica!',
+    'Parabéns! Você recebeu um cajuxibata grossa!',
+  ],
+  recompensasPresente: [
+    'Parabéns! Você ganhou o direito de segurar o saco do Papai Noel!',
+    'Parabéns! Você ganhou um bug em produção às 17h59 de sexta.',
+    'Parabéns! Você ganhou uma reunião que podia ter sido um e-mail.',
+  ],
   balaoIdle: [
     'Oi! Me clica pra coletar cajus!',
     'Cada link aberto vale +1 caju, hein?',
