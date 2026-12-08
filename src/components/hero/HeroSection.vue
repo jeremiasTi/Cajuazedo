@@ -1,4 +1,5 @@
 <script setup>
+import PainelAnoNovo from '@/components/ui/PainelAnoNovo.vue';
 import HeroStats from '@/components/hero/HeroStats.vue';
 import MascotWidget from '@/components/hero/MascotWidget.vue';
 import { useTemaSazonal } from '@/composables/useTemaSazonal';
@@ -59,6 +60,7 @@ const { tema } = useTemaSazonal();
           <span class="anotacao-txt">100% atualizado<br />com caju e café</span>
         </div>
 
+        <PainelAnoNovo />
         <HeroStats />
       </div>
 

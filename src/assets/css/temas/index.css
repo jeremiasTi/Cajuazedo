@@ -1,2 +1,3 @@
 /* Temas sazonais — cada arquivo só tem efeito com `data-tema` no <html>. */
 @import './natal.css';
+@import './anonovo.css';

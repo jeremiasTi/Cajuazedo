@@ -5,6 +5,7 @@ import { useParticles } from '@/composables/useParticles';
 import { useTemaSazonal } from '@/composables/useTemaSazonal';
 import { TEXTO } from '@/data/texts';
 import { useCajusStore } from '@/stores/cajus';
+import { anoComemorado } from '@/utils/anoNovo';
 import { sorteio } from '@/utils/rng';
 
 const cajus = useCajusStore();
@@ -13,6 +14,8 @@ const { tema } = useTemaSazonal();
 
 /** Frases do tema sazonal entram junto com as de sempre. */
 const comGorro = computed(() => tema.value?.id === 'natal');
+const comChapeu = computed(() => tema.value?.id === 'anonovo');
+const ano = anoComemorado();
 const frasesIdle = () => [...TEXTO.balaoIdle, ...(tema.value?.frasesMascote ?? [])];
 
 /* Braços (do corpo até a mão). As duas mãos acenam, e acenam mais rápido ("festa") ao clicar. */
@@ -209,7 +212,7 @@ onUnmounted(() => {
 
         <g :transform="comGorro ? 'translate(-36 0)' : undefined">
           <!-- castanha (fica escondida debaixo do gorro no Natal) -->
-          <g v-if="!comGorro" class="mascote-castanha">
+          <g v-if="!comGorro && !comChapeu" class="mascote-castanha">
             <path
               d="M86 56 C 70 46 70 20 92 12 C 112 6 130 16 128 32 C 127 41 118 42 113 48 C 107 56 96 62 86 56 Z"
               fill="url(#mascote-grad-castanha)"
@@ -356,6 +359,83 @@ onUnmounted(() => {
               stroke-linejoin="round"
             />
             <path d="M95 141 Q 100 137 105 141 Q 100 146 95 141 Z" fill="#ff8a80" />
+          </g>
+
+          <g v-if="comChapeu" class="cabeca-anonovo" stroke="#3a2a16" stroke-linejoin="round">
+            <!-- cartola de gala: copa alargada no alto, faixa com o ano, broche e pena -->
+            <!-- pena presa atrás da faixa -->
+            <path
+              d="M140 62 C 150 34 166 20 184 14 C 184 34 170 58 146 70 Z"
+              fill="#e8467c"
+              stroke-width="3.5"
+            />
+            <path d="M144 66 Q 160 42 178 21" fill="none" stroke="#fff" stroke-width="2" />
+            <path
+              d="M52 12 Q 100 -2 148 12 C 138 36 138 62 146 86 L 54 86 C 62 62 62 36 52 12 Z"
+              fill="#1b1f3b"
+              stroke-width="4"
+            />
+            <ellipse cx="100" cy="12" rx="48" ry="8" fill="#2e3563" stroke-width="3.5" />
+            <path
+              d="M68 24 C 73 36 73 46 71 54"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".35"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <!-- brilhos dourados na copa -->
+            <path
+              d="M86 28 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z M122 34 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"
+              fill="#fbc531"
+              stroke="none"
+            />
+            <path d="M59 57 Q 100 63 141 57 L 145 83 L 55 83 Z" fill="#fbc531" stroke-width="3.5" />
+            <text
+              class="chapeu-ano"
+              x="100"
+              y="78"
+              text-anchor="middle"
+              fill="#1b1f3b"
+              stroke="none"
+            >
+              {{ ano }}
+            </text>
+            <!-- aba curvada -->
+            <path
+              d="M30 80 Q 44 90 100 86 Q 156 90 170 80 Q 176 96 150 99 Q 100 104 50 99 Q 24 96 30 80 Z"
+              fill="#1b1f3b"
+              stroke-width="4"
+            />
+            <path d="M44 93 Q 100 99 156 93" fill="none" stroke="#fbc531" stroke-width="3" />
+            <!-- broche de castanha na faixa -->
+            <path
+              d="M139 60 C 132 56 132 46 141 44 C 150 43 156 49 153 55 C 151 59 147 57 146 61 C 144 64 141 62 139 60 Z"
+              fill="#9a9160"
+              stroke-width="3"
+            />
+            <!-- óculos de festa: lentes escuras arredondadas com armação dourada -->
+            <path
+              d="M62 109 L 48 104 M138 109 L 152 104 M95 113 Q 100 108 105 113"
+              fill="none"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <g v-for="x in [62, 105]" :key="x" :transform="`translate(${x} 103)`">
+              <path
+                d="M4 2 Q 17 -3 30 2 Q 35 4 33 14 Q 29 28 17 28 Q 5 28 1 14 Q -1 4 4 2 Z"
+                fill="#1f2a5c"
+                stroke="#fbc531"
+                stroke-width="4.5"
+              />
+              <path
+                d="M8 9 L 15 7 M 8 15 L 24 8"
+                stroke="#fff"
+                stroke-opacity=".75"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </g>
           </g>
 
           <g id="mascoteBracos">

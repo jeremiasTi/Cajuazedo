@@ -18,7 +18,7 @@ export const TEMAS = [
     id: 'natal',
     nome: 'Natal',
     inicio: '12-01',
-    fim: '12-26',
+    fim: '12-25',
     selo: 'Feliz Natal da Caju TEC · status atualizado em cada sistema',
     frasesMascote: [
       'Ho ho ho! Feliz Natal!',
@@ -27,6 +27,20 @@ export const TEMAS = [
       'Caju natalino é o mais docinho!',
       'Já deixou seu deploy pronto pro recesso?',
       'Fiz deploy de piada sem testar. Já fiz rollback.',
+    ],
+  },
+  {
+    id: 'anonovo',
+    nome: 'Ano Novo',
+    inicio: '12-26',
+    fim: '01-06',
+    selo: 'Feliz Ano Novo da Caju TEC · status atualizado em cada sistema',
+    frasesMascote: [
+      'Feliz Ano Novo! Que venha cheio de cajus!',
+      'Meta pro ano: nenhum deploy na sexta.',
+      'Pulei sete ondas e um servidor caiu. Coincidência.',
+      'Ano novo, bugs novos!',
+      'Esse chapéu de festa ficou chique, né?',
     ],
   },
 ];

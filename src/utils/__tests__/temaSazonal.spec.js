@@ -36,9 +36,15 @@ describe('temaSazonal', () => {
     expect(escolherTema(data(12, 15), 'inexistente', TEMAS_TESTE).id).toBe('natal');
   });
 
-  it('o tema de Natal real cobre 01/12 a 26/12', () => {
+  it('o tema de Natal real cobre 01/12 a 25/12', () => {
     expect(escolherTema(data(12, 1))?.id).toBe('natal');
-    expect(escolherTema(data(12, 26))?.id).toBe('natal');
-    expect(escolherTema(data(12, 27))).toBeNull();
+    expect(escolherTema(data(12, 25))?.id).toBe('natal');
+    expect(escolherTema(data(12, 26))?.id).not.toBe('natal');
+  });
+
+  it('o tema de Ano Novo real cobre 26/12 a 06/01', () => {
+    expect(escolherTema(data(12, 26))?.id).toBe('anonovo');
+    expect(escolherTema(data(1, 6, 2027))?.id).toBe('anonovo');
+    expect(escolherTema(data(1, 7, 2027))).toBeNull();
   });
 });
