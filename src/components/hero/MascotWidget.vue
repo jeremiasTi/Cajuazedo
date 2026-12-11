@@ -16,17 +16,21 @@ const { tema } = useTemaSazonal();
 const comGorro = computed(() => tema.value?.id === 'natal');
 const comChapeu = computed(() => tema.value?.id === 'anonovo');
 const ano = anoComemorado();
-const frasesIdle = () => [...TEXTO.balaoIdle, ...(tema.value?.frasesMascote ?? [])];
+const frasesIdle = () => [
+  ...TEXTO.balaoIdle,
+  ...(tema.value?.frasesMascote ?? []),
+  ...(comGorro.value ? [TEXTO.perguntaBolo] : []),
+];
 
 /* Braços (do corpo até a mão). As duas mãos acenam, e acenam mais rápido ("festa") ao clicar. */
 const BRACOS = ['M46 140 C 32 134 24 122 25 108', 'M154 140 C 168 134 176 122 175 108'];
 /* Luvas sempre brancas; o punho acompanha o tema (vermelho no Natal). */
 const corPunho = computed(() => (comGorro.value ? '#c62828' : '#f09000'));
 
-/* No Natal o caju espia de trás de uma porta, que leva uma plaquinha com o recado. */
+/* No Natal o caju oferece um bolo de chocolate (ou a pendência, se preferir). */
 const rotuloMascote = computed(() =>
   comGorro.value
-    ? `Mascote caju atrás da porta: ${TEXTO.placaPorta.join(' ')} (${TEXTO.legendaPorta}) — clique para coletar`
+    ? `Mascote caju segurando um bolo de chocolate: ${TEXTO.perguntaBolo} — clique para coletar`
     : 'Mascote caju — clique para coletar'
 );
 
@@ -52,8 +56,14 @@ async function falar(texto) {
   temporizadorOcultar = setTimeout(() => (balaoVisivel.value = false), 6200);
 }
 
+/* No Natal a primeira fala é sempre a pergunta do bolo. */
+let primeiraFala = true;
+
 function cicloIdle() {
-  if (!balaoVisivel.value) falar(fraseAleatoria(frasesIdle()));
+  if (!balaoVisivel.value) {
+    falar(primeiraFala && comGorro.value ? TEXTO.perguntaBolo : fraseAleatoria(frasesIdle()));
+    primeiraFala = false;
+  }
   temporizadorIdle = setTimeout(cicloIdle, sorteio(8000, 14000));
 }
 
@@ -85,7 +95,7 @@ async function aoClicar(evento) {
 }
 
 function aoPassarMouse() {
-  falar('Oi! Clica em mim! +1 caju!');
+  falar(comGorro.value ? TEXTO.perguntaBolo : 'Oi! Clica em mim! +1 caju!');
 }
 
 onMounted(() => {
@@ -210,7 +220,7 @@ onUnmounted(() => {
           opacity=".12"
         />
 
-        <g :transform="comGorro ? 'translate(-36 0)' : undefined">
+        <g>
           <!-- castanha (fica escondida debaixo do gorro no Natal) -->
           <g v-if="!comGorro && !comChapeu" class="mascote-castanha">
             <path
@@ -438,6 +448,7 @@ onUnmounted(() => {
             </g>
           </g>
 
+
           <g id="mascoteBracos">
             <!-- braços: tubo com contorno, na cor do corpo -->
             <path
@@ -461,6 +472,7 @@ onUnmounted(() => {
             <!-- as duas mãos acenam, mais rápido quando o mascote é clicado -->
             <g transform="translate(25 100)">
               <g
+                v-if="!comGorro"
                 class="mascote-mao"
                 :class="{ 'mascote-festa': festa }"
                 style="animation-delay: 0.45s"
@@ -476,6 +488,161 @@ onUnmounted(() => {
                   stroke="#3a2a16"
                   stroke-width="3.5"
                 />
+              </g>
+
+              <!--
+                No Natal a mão esquerda vira mão de garçom: dedos por baixo do prato,
+                polegar prendendo a borda da frente. Mão, prato e bolo se movem juntos
+                (nada flutua); no clique o braço sente o tranco e o bolo amassa com atraso.
+              -->
+              <g v-else class="mao-com-bolo">
+                <g class="mao-balanco" :class="{ 'mao-tranco': festa }">
+                  <path
+                    class="bolo-espanto"
+                    d="M-22 -50 L -18 -42 M -12 -56 L -12 -47"
+                    stroke="#f5a623"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- dedos abertos em leque, apoiando o fundo do prato -->
+                  <g fill="#fff" stroke="#3a2a16" stroke-width="3">
+                    <rect
+                      x="-4"
+                      y="-17"
+                      width="8"
+                      height="17"
+                      rx="4"
+                      transform="translate(-6 -2) rotate(-24)"
+                    />
+                    <rect x="-4" y="-18" width="8" height="18" rx="4" transform="translate(0 -3)" />
+                    <rect
+                      x="-4"
+                      y="-17"
+                      width="8"
+                      height="17"
+                      rx="4"
+                      transform="translate(6.5 -2) rotate(24)"
+                    />
+                  </g>
+                  <!-- palma levemente achatada pelo peso -->
+                  <ellipse
+                    cx="0"
+                    cy="1"
+                    rx="12"
+                    ry="9.5"
+                    fill="#fff"
+                    stroke="#3a2a16"
+                    stroke-width="3.5"
+                  />
+                  <ellipse cx="-4.5" cy="-1" rx="3" ry="2.2" fill="#ece8de" />
+                  <rect
+                    x="-9.5"
+                    y="6"
+                    width="19"
+                    height="9"
+                    rx="4.5"
+                    :fill="corPunho"
+                    stroke="#3a2a16"
+                    stroke-width="3.5"
+                  />
+
+                  <!-- sombra do prato nas pontas dos dedos (é onde encosta) -->
+                  <ellipse cx="0" cy="-10.5" rx="10" ry="2" fill="#3a2a16" opacity=".22" />
+
+                  <!-- prato: fundo (espessura) + face de cima -->
+                  <ellipse
+                    cx="0"
+                    cy="-17"
+                    rx="18"
+                    ry="5.5"
+                    fill="#ddd6ca"
+                    stroke="#3a2a16"
+                    stroke-width="2.4"
+                  />
+                  <ellipse
+                    cx="0"
+                    cy="-19"
+                    rx="18"
+                    ry="5.5"
+                    fill="#fff"
+                    stroke="#3a2a16"
+                    stroke-width="2.4"
+                  />
+                  <ellipse
+                    cx="0"
+                    cy="-19"
+                    rx="13"
+                    ry="3.5"
+                    fill="none"
+                    stroke="#e6e0d6"
+                    stroke-width="1.4"
+                  />
+                  <!-- sombra do bolo sobre o prato -->
+                  <ellipse cx="1" cy="-18.5" rx="14" ry="2.4" fill="#3a2a16" opacity=".16" />
+
+                  <!-- bolo, assentado no centro do prato; amassa um pouco no tranco -->
+                  <g transform="translate(0 2.8) scale(0.85)">
+                    <g class="bolo-massa" :class="{ 'bolo-amassa': festa }">
+                      <path
+                        d="M-18 -46 V -28 Q 0 -22 18 -28 V -46 Z"
+                        fill="#6b3a1e"
+                        stroke="#3a2a16"
+                        stroke-width="3.5"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M-17 -36 Q 0 -31 17 -36"
+                        fill="none"
+                        stroke="#a5683a"
+                        stroke-width="3"
+                      />
+                      <!-- cobertura escorrendo -->
+                      <path
+                        d="M-18 -46 Q 0 -54 18 -46 V -42 Q 15 -36 12 -42 Q 8 -35 4 -41 Q -1 -34 -5 -41 Q -10 -36 -13 -42 Q -16 -37 -18 -41 Z"
+                        fill="#3d1d0c"
+                        stroke="#3a2a16"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M-11 -48 h4 M-2 -50 h4 M8 -48 h4 M-7 -45 h3 M4 -45 h3"
+                        stroke="#c98a4b"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <!-- cereja -->
+                      <path
+                        d="M1 -56 Q 3 -64 9 -67"
+                        fill="none"
+                        stroke="#3a2a16"
+                        stroke-width="2.5"
+                      />
+                      <circle
+                        cx="0"
+                        cy="-54"
+                        r="5"
+                        fill="#d62828"
+                        stroke="#3a2a16"
+                        stroke-width="2.5"
+                      />
+                      <circle cx="-1.5" cy="-55.5" r="1.4" fill="#fff" />
+                    </g>
+                  </g>
+
+                  <!-- polegar por cima da borda da frente, prendendo o prato -->
+                  <rect
+                    x="-3.5"
+                    y="-13"
+                    width="7"
+                    height="14"
+                    rx="3.5"
+                    transform="translate(-8 -4) rotate(-14)"
+                    fill="#fff"
+                    stroke="#3a2a16"
+                    stroke-width="2.6"
+                  />
+                </g>
               </g>
             </g>
             <g transform="translate(175 100) scale(-1 1)">
@@ -494,54 +661,6 @@ onUnmounted(() => {
               </g>
             </g>
           </g>
-        </g>
-
-        <!-- porta de Natal: desenhada por cima, o caju fica espiando pela beirada -->
-        <g v-if="comGorro" class="porta-natal">
-          <rect x="96" y="4" width="98" height="190" rx="6" fill="#6b4226" />
-          <rect
-            x="101"
-            y="9"
-            width="88"
-            height="185"
-            rx="3"
-            fill="#a8692f"
-            stroke="#3a2a16"
-            stroke-width="4"
-          />
-          <path
-            d="M112 20 H 178 V 52 H 112 Z M 112 144 H 178 V 182 H 112 Z"
-            fill="none"
-            stroke="#6b4226"
-            stroke-width="3"
-            stroke-linejoin="round"
-          />
-          <circle cx="114" cy="136" r="5" fill="#ffd54a" stroke="#3a2a16" stroke-width="3" />
-
-          <!-- guirlanda -->
-          <circle cx="145" cy="36" r="12" fill="none" stroke="#1b6b3a" stroke-width="8" />
-          <circle cx="145" cy="48" r="4.5" fill="#c62828" />
-
-          <!-- plaquinha com o recado -->
-          <rect
-            x="106"
-            y="58"
-            width="78"
-            height="68"
-            rx="7"
-            fill="#fff"
-            stroke="#3a2a16"
-            stroke-width="3"
-          />
-          <text class="porta-placa" text-anchor="middle" fill="#3a2a16">
-            <tspan v-for="(linha, i) in TEXTO.placaPorta" :key="linha" x="145" :y="73 + i * 15">
-              {{ linha }}
-            </tspan>
-          </text>
-
-          <text class="porta-legenda" x="145" y="167" text-anchor="middle" fill="#fff">
-            {{ TEXTO.legendaPorta }}
-          </text>
         </g>
       </svg>
     </button>

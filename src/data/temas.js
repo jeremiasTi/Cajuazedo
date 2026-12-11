@@ -27,6 +27,7 @@ export const TEMAS = [
       'Caju natalino é o mais docinho!',
       'Já deixou seu deploy pronto pro recesso?',
       'Fiz deploy de piada sem testar. Já fiz rollback.',
+      'A automação viu o bolo no chamado e ignorou. Profissionalismo.',
     ],
   },
   {

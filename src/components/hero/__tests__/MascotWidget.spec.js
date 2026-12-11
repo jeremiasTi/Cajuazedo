@@ -3,6 +3,8 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MascotWidget from '@/components/hero/MascotWidget.vue';
+import { aplicarTemaSazonal } from '@/composables/useTemaSazonal';
+import { TEXTO } from '@/data/texts';
 import { useCajusStore } from '@/stores/cajus';
 
 describe('MascotWidget', () => {
@@ -37,5 +39,20 @@ describe('MascotWidget', () => {
 
     expect(evento.defaultPrevented).toBe(true);
     wrapper.unmount();
+  });
+
+  it('no Natal segura o bolo de chocolate e pergunta da pendência, sem a porta', async () => {
+    aplicarTemaSazonal(new Date(2026, 11, 20));
+    const wrapper = mount(MascotWidget);
+
+    expect(wrapper.find('.mao-com-bolo').exists()).toBe(true);
+    expect(wrapper.find('.porta-natal').exists()).toBe(false);
+
+    vi.advanceTimersByTime(1600);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.get('.balao').text()).toBe(TEXTO.perguntaBolo);
+
+    wrapper.unmount();
+    aplicarTemaSazonal(new Date(2026, 3, 10));
   });
 });

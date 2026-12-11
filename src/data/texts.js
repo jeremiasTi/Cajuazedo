@@ -7,9 +7,8 @@ export const TEXTO = {
   buscaVazia: 'Nenhum resultado para',
   categoriaVazia: 'Nenhum resultado nesta categoria.',
   toastColeta: '+1 caju coletado!',
-  /** Recado na porta do mascote no Natal (uma entrada por linha da plaquinha). */
-  placaPorta: ['Estou', 'escutando', 'sons', 'natalinos'],
-  legendaPorta: 'escuta ativa',
+  /** Pergunta do mascote no Natal, segurando o bolo de chocolate (o meme do chamado). */
+  perguntaBolo: 'Você aceita essa pendência… ou um bolo de chocolate?',
   /** Prêmios sorteados ao abrir um presente surpresa no Natal. */
   premiosPrincipais: [
     'Parabéns! Você ganhou um panetone vencido do Natal passado.',
